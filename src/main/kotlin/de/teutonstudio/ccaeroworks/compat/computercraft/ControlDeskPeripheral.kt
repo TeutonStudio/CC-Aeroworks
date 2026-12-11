@@ -35,18 +35,18 @@ open class ControlDeskPeripheral(blockEntity: ConsoleBlockEntity) : IPeripheral 
         "control_desk",
         "cc_aeroworks:control_desk",
         CCAeroworks.PERIPHERAL_TYPE
-    ).apply { if (terminal.get() != null) add("terminal") }
+    ).apply { if (currentTerminal() != null) add("terminal") }
 
     override fun getTarget(): Any? = validDesk()
 
     override fun attach(computer: IComputerAccess) {
         computers.add(computer)
-        terminal.get()?.peripheral()?.attach(computer)
+        currentTerminal()?.peripheral()?.attach(computer)
         ControlDeskPeripheralState.activate(this)
     }
 
     override fun detach(computer: IComputerAccess) {
-        terminal.get()?.peripheral()?.detach(computer)
+        currentTerminal()?.peripheral()?.detach(computer)
         computers.remove(computer)
         if (!computers.hasComputers()) {
             lastInputs = null
@@ -210,12 +210,18 @@ open class ControlDeskPeripheral(blockEntity: ConsoleBlockEntity) : IPeripheral 
         )
     }
 
-    /** ComputerCraft calls peripheral metadata and attach/detach on its Lua worker. */
+    /** Publish the resolved terminal for callers on ComputerCraft's Lua worker. */
     internal fun refreshTerminal() {
         val desk = blockEntity.get() ?: return
         val level = desk.level as? ServerLevel ?: return
         if (!level.server.isSameThread) return
-        terminal = WeakReference(validDesk()?.let(ConsoleTerminals::resolve))
+        val resolved = validDesk()?.let(ConsoleTerminals::resolve)
+        if (terminal.get() !== resolved) terminal = WeakReference(resolved)
+    }
+
+    private fun currentTerminal(): ConsoleTerminal? {
+        refreshTerminal()
+        return terminal.get()
     }
 
     internal fun terminalInstalled(terminal: ConsoleTerminal) {
@@ -228,7 +234,7 @@ open class ControlDeskPeripheral(blockEntity: ConsoleBlockEntity) : IPeripheral 
         computers.forEach { terminal.peripheral().detach(it) }
     }
 
-    private fun terminalMethods() = terminal.get()?.termMethods()
+    private fun terminalMethods() = currentTerminal()?.termMethods()
         ?: throw LuaException("No CC: Terminals terminal is installed in this control desk network")
 
     @LuaFunction fun write(text: Coerced<String>) = terminalMethods().write(text)

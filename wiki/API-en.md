@@ -5,7 +5,7 @@
 ![In-game Ponder demonstration of output on a mounted display.](https://raw.githubusercontent.com/wiki/TeutonStudio/CC-Aeroworks/assets/screenshots/wiki-display_programming.png)
 
 
-This page covers programming in **CC-Aeroworks 1.5.5**. The [[four displays and their recipe images|Displays-en]] have a separate hardware guide. Lua identifiers are the same in every language.
+This page covers the Lua API in the **CC-Aeroworks 1.6.0 source tree**. See the [[four displays and their recipe images|Displays-en]] for hardware and [[GraphStudio and CCVisual|GraphStudio-und-CCVisual#english]] for visual programming and exports.
 
 ## Choose the access method
 
@@ -16,6 +16,8 @@ This page covers programming in **CC-Aeroworks 1.5.5**. The [[four displays and 
 | CC: Terminals device in the slot | local `terminal` peripheral on an external computer | terminal output and input; no local CraftOS |
 
 The embedded computer does not need a modem to discover devices directly attached to the assembly. A row must be fully loaded, have a single embedded owner and contain no more than 64 physical desk/control segments. The API does not load chunks.
+
+Every real desk retains its own Lua handle, modules and displays. Adjacent rows with different `assemblyId` values stay independent. Use a Create placement arrow or place against a compatible free end to extend a row. Sneak during placement to start a separate row. [[Desk assembly and placement|English#desk-assemblies]]
 
 ## Discover desks
 
@@ -56,7 +58,7 @@ assert(desk, "No ControlDesk connected")
 print(textutils.serialize(desk.getInfo()))
 ```
 
-Local type aliases are `control_desk`, `cc_aeroworks:control_desk` and `cc_aeroworks_control_desk`. A local adapter represents one desk, not the whole assembly.
+Local type aliases are `control_desk`, `cc_aeroworks:control_desk` and `cc_aeroworks_control_desk`. The assignment above takes the first match. If several desks share the wired network, use `peripheral.getNames()` and `peripheral.wrap(name)` to select the adapter for a specific desk.
 
 ## Common desk methods
 

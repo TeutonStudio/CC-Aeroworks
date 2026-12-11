@@ -1,6 +1,6 @@
 # CC-Aeroworks
 
-Technical overview for CC-Aeroworks 1.5.5. Older builds retain the dependency ranges from their own release metadata.
+Technical overview of the CC-Aeroworks 1.6.0 source tree. Published builds retain the dependency ranges from their own release metadata.
 
 CC-Aeroworks connects **Create: Aeroworks Control Desks** with **CC:Tweaked**, turning a row of control desks into a programmable cockpit network. It adds shared device slots for computers or protected operator terminals, addressable desk peripherals, network-wide Lua APIs, programmable displays with touch/draw input, Create telemetry, control channels, and optional Create: Radars and Create: Train Functionality integration.
 
@@ -98,7 +98,7 @@ With optional Create: Simulated, docking connectors can relay telemetry from a s
 
 ## Optional Create: Radars integration
 
-Radar-specific code is isolated under `de.teutonstudio.ccaeroworks.radarcompat` and activates only when Create: Radars is present. Radar is offered as a pseudo-script in the single controller dropdown of small and large advanced displays; no separate radar display items are registered. The selected source may use a Create: Radars Data Link endpoint or a Network Filterer routed by the embedded desk computer. Radar source, embedded computer, and display may be located on different desks of the same network.
+Radar-specific code is isolated under `de.teutonstudio.ccaeroworks.radarcompat`. Create: Radars 0.4.9.4 and 5.1.1 have separate adapters. Create: Radars 5.0.3 leaves the adapter disabled and ordinary displays available. Supported radar sources appear in the controller dropdown of small and large advanced displays. Radar source, embedded computer, and display may be located on different desks of the same network.
 
 See [`docs/create-radars-integration.md`](create-radars-integration.md).
 
@@ -122,9 +122,9 @@ Each controller is also a CC:Tweaked peripheral with primary type `DashboardCont
 
 - Minecraft 1.21.1
 - NeoForge 21.1.251+
-- TeutonLib 1.6.x starting at 1.6.0 (required on client and server; shared computer, geometry and network foundation)
+- TeutonLib 1.6.4 to below 1.7.0 (required on client and server)
 - Java 21
-- Kotlin 2.4.0 / KotlinForForge NeoForge 5.12.0
+- Kotlin 2.4.0 / Kotlin for Forge NeoForge 5.11.0
 - Create 6.0.10
 - Aeronautics 1.3.2 / Aeroworks 1.5.0
 - CC:Tweaked API baseline 1.120.2
@@ -132,7 +132,7 @@ Each controller is also a CC:Tweaked peripheral with primary type `DashboardCont
 - Drive By Wire 0.2.9-0.3.x optional
 - CC: Terminals 0.1.1 optional
 - Create: Simulated optional
-- Create: Radars optional
+- Create: Radars 0.4.9.4-1.21.1 or 5.1.1-1.21.1 optional
 - Create: Train Functionality 0.1.47 optional; other versions are intentionally unsupported
 
 Repository contract checks live under [`tools/`](../tools/). The protected integration profile performs dependency verification, unit tests, a full Gradle build, and a dedicated-server smoke test before a release artifact is accepted.

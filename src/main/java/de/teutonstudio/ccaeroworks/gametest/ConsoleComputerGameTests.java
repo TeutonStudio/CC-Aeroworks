@@ -18,6 +18,7 @@ import de.teutonstudio.ccaeroworks.computer.*;
 import de.teutonstudio.ccaeroworks.computer.control.ControlOverrideCommand;
 import de.teutonstudio.ccaeroworks.computer.control.ControlOverrideManager;
 import de.teutonstudio.ccaeroworks.multiblock.ConsoleMultiblockManager;
+import de.teutonstudio.ccaeroworks.multiblock.ConsoleMultiblockResolver;
 import de.teutonstudio.ccaeroworks.multiblock.ConsoleNetworkState;
 import de.teutonstudio.ccaeroworks.multiblock.ConsoleAssemblyAdapters;
 import de.teutonstudio.ccaeroworks.multiblock.ConsoleAssemblyPlacement;
@@ -67,6 +68,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
 import java.lang.reflect.Field;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.UUID;
 import java.util.Map;
@@ -258,6 +260,56 @@ public final class ConsoleComputerGameTests {
             "Native controls/HUD included a neighbouring independent row");
         check(h, ConsoleGroup.of(d).equals(List.of(c, d)),
             "Native controls/HUD lost canonical member order for the right-hand row");
+        h.succeed();
+    }
+
+    @GameTest(template = "empty_console")
+    public static void adjacentIndependentDesksDoNotExceedAssemblyLimit(GameTestHelper h) {
+        var level = h.getLevel();
+        int limit = ConsoleAssemblyRuntime.MAX_SEGMENTS;
+        // The row spans several chunks and sits above neighbouring GameTest structures.
+        BlockPos first = h.absolutePos(ORIGIN).above(32);
+        for (int i = -2; i <= limit + 1; i++) {
+            BlockPos pos = first.offset(i, 0, 0);
+            level.getChunkAt(pos);
+            check(h, level.isEmptyBlock(pos), "Assembly limit test requires an empty row");
+        }
+
+        var state = AeroworksTypes.INSTANCE.controlDeskBlock("control_desk").defaultBlockState()
+            .setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.NORTH);
+        UUID rowId = UUID.randomUUID();
+        List<BlockPos> anchors = List.of(first, first.east(limit / 2), first.east(limit - 1));
+        try {
+            for (int i = -1; i <= limit; i++) {
+                BlockPos pos = first.offset(i, 0, 0);
+                level.setBlockAndUpdate(pos, state);
+                var member = (ConsoleAssemblyStateAccess) level.getBlockEntity(pos);
+                member.ccaeroworks_setAssemblyId(i < 0 || i == limit ? UUID.randomUUID() : rowId);
+            }
+            ConsoleComputers.INSTANCE.install((ConsoleBlockEntity) level.getBlockEntity(first), computer(false));
+
+            for (BlockPos anchor : anchors) {
+                var row = ConsoleMultiblockResolver.INSTANCE.resolve(level, anchor, 0);
+                check(h, row.getState() == ConsoleNetworkState.ACTIVE && row.getSegmentPositions().size() == limit,
+                    "Independent end neighbours made a " + limit + "-segment row unavailable from " + anchor);
+            }
+
+            for (BlockPos neighbour : List.of(first.west(), first.east(limit))) {
+                var member = (ConsoleAssemblyStateAccess) level.getBlockEntity(neighbour);
+                UUID independentId = member.ccaeroworks_getAssemblyId();
+                member.ccaeroworks_setAssemblyId(rowId);
+                for (BlockPos anchor : anchors) {
+                    var row = ConsoleMultiblockResolver.INSTANCE.resolve(level, anchor, 0);
+                    check(h, row.getState() == ConsoleNetworkState.TOO_LARGE,
+                        "A connected extra segment exceeded the limit without being detected from " + anchor);
+                }
+                member.ccaeroworks_setAssemblyId(independentId);
+            }
+        } finally {
+            for (int i = -1; i <= limit; i++) {
+                level.setBlockAndUpdate(first.offset(i, 0, 0), Blocks.AIR.defaultBlockState());
+            }
+        }
         h.succeed();
     }
 
@@ -619,6 +671,8 @@ public final class ConsoleComputerGameTests {
         check(h, ConsoleTerminals.INSTANCE.resolve(first) == snapshot.getTerminal(), "Shared terminal was not visible from every desk");
         var peripheral = new de.teutonstudio.ccaeroworks.compat.computercraft.ControlDeskPeripheral(first);
         check(h, peripheral.getAdditionalTypes().contains("terminal"), "ControlDesk peripheral did not advertise terminal type");
+        check(h, CompletableFuture.supplyAsync(peripheral::getAdditionalTypes).join().contains("terminal"),
+            "The peripheral worker could not see the shared terminal type");
         check(h, "advanced_terminal".equals(peripheral.getInfo().get("device")), "Peripheral info lost the terminal tier");
         check(h, Boolean.FALSE.equals(peripheral.getInfo().get("programmable")), "Operator terminal was reported as programmable");
 

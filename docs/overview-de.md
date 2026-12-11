@@ -1,6 +1,6 @@
 # CC-Aeroworks
 
-Technische Übersicht für CC-Aeroworks 1.5.5. Für ältere Builds gelten die Versionsbereiche der jeweiligen Release-Metadaten.
+Technische Übersicht zum Quellstand CC-Aeroworks 1.6.0. Für veröffentlichte Builds gelten die Versionsbereiche der jeweiligen Release-Metadaten.
 
 CC-Aeroworks verbindet **Create: Aeroworks Control Desks** mit **CC:Tweaked** und macht aus einer Reihe von Steuerungspulten ein programmierbares Cockpit-Netzwerk. Die Mod ergänzt gemeinsame Geräteslots für Computer oder geschützte Bedienterminals, adressierbare Desk-Peripherals, eine netzwerkweite Lua-API, programmierbare Displays, Touch-/Draw-Eingabe, Create-Telemetrie, steuerbare Kanäle sowie optionale Create:-Radars- und Create:-Train-Functionality-Integration.
 
@@ -173,7 +173,7 @@ Details:
 
 ## Optionale Create:-Radars-Kompatibilität
 
-Die Radar-Integration ist vollständig unter `de.teutonstudio.ccaeroworks.radarcompat` isoliert und wird nur aktiviert, wenn Create: Radars geladen ist. Damit bleibt der Basismod unabhängig von Radar-Klassen und Radar-Registrierungen.
+Die Radar-Integration ist unter `de.teutonstudio.ccaeroworks.radarcompat` isoliert und wählt den Adapter für die installierte Create:-Radars-Version. 0.4.9.4 und 5.1.1 haben eigene Adapter. Bei 5.0.3 bleibt der Adapter deaktiviert. Gewöhnliche Displays bleiben verfügbar.
 
 Mit der unterstützten Create:-Radars-Laufzeit erscheinen Radar-Ingresses als Pseudo-Skripte im gemeinsamen Dropdown `Display-Steuerung` der kleinen und großen erweiterten Displays. Separate Radar-Display-Items gibt es nicht. Die gewählte Quelle kann einen nativen Create:-Radars-Data-Link-Endpunkt oder den von einem eingebetteten Pultcomputer gerouteten Network Filterer verwenden.
 
@@ -235,9 +235,9 @@ Die ausführliche externe Referenz liegt unter [`docs/cc-peripheral-api.md`](cc-
 
 - Minecraft 1.21.1
 - NeoForge 21.1.251+
-- TeutonLib 1.6.x ab 1.6.0 (Pflicht auf Client und Server; gemeinsame Computer-, Geometrie- und Netzwerkbasis)
+- TeutonLib ab 1.6.4 und unter 1.7.0 (erforderlich auf Client und Server)
 - Java 21
-- Kotlin 2.4.0 / KotlinForForge NeoForge 5.12.0
+- Kotlin 2.4.0 / Kotlin for Forge NeoForge 5.11.0
 - Create 6.0.10 mit Ponder API 1.0.82
 - Aeronautics 1.3.2 / Aeroworks 1.5.0
 - CC:Tweaked API-Baseline 1.120.2
@@ -245,7 +245,7 @@ Die ausführliche externe Referenz liegt unter [`docs/cc-peripheral-api.md`](cc-
 - Drive By Wire 0.2.9-0.3.x optional
 - CC: Terminals 0.1.1 optional
 - Create: Simulated 1.3.2 optional
-- Create: Radars 0.4.9.4-1.21.1 optional
+- Create: Radars 0.4.9.4-1.21.1 oder 5.1.1-1.21.1 optional
 - Create: Train Functionality 0.1.47 optional; andere Versionen werden bewusst nicht geladen
 - Create Big Cannons 5.11.7 optional
 - Ritchie's Projectile Library 2.1.2 für die unterstützte Radar-Laufzeit

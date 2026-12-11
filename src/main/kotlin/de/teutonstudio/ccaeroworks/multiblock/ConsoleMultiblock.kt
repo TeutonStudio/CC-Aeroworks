@@ -111,9 +111,7 @@ object ConsoleMultiblockResolver {
         }
 
         val facing = startState.getValue(BlockStateProperties.HORIZONTAL_FACING)
-        val ceiling = booleanPropertyValue(startState, "ceiling")
         if (level is ServerLevel) ConsoleAssemblyRuntime.ensureLegacyComponent(level, start)
-        val standGeometry = ConsoleAssemblyAdapters.profile(startState)?.geometry == TrainControlConsoleGeometry.STAND
         val left = facing.counterClockWise
         val right = facing.clockWise
         val positions = mutableListOf(start.immutable())
@@ -123,21 +121,19 @@ object ConsoleMultiblockResolver {
         fun scan(direction: Direction): List<BlockPos> {
             val found = mutableListOf<BlockPos>()
             var cursor = start.relative(direction)
-            while (found.size + positions.size < MAX_MEMBERS) {
+            while (true) {
                 if (!level.isLoaded(cursor)) {
                     partiallyLoaded = true
                     break
                 }
-                val state = level.getBlockState(cursor)
                 val previous = cursor.relative(direction.opposite)
                 if (!ConsoleAssemblyRuntime.connected(level, previous, cursor)) break
+                if (found.size + positions.size >= MAX_MEMBERS) {
+                    tooLarge = true
+                    break
+                }
                 found += cursor.immutable()
                 cursor = cursor.relative(direction)
-            }
-            if (found.size + positions.size >= MAX_MEMBERS && level.isLoaded(cursor) &&
-                compatibleSegment(level.getBlockState(cursor), facing, ceiling, standGeometry)
-            ) {
-                tooLarge = true
             }
             return found
         }

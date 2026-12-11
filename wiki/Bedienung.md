@@ -52,7 +52,7 @@ Im Modus **Kombiniert** zeigt das mittlere Feld die Aktivierungstaste. Linksklic
 
 Für die globale `peripherals`-API wird ein Computer im gemeinsamen Slot benötigt. Alle Mitglieder bleiben normale Aeroworks-Steuereinheiten.
 
-Externe Computer sind davon unabhängig und verwenden weiterhin lokale Desk-Adapter. Ein zweiter Computer lässt sich nicht per Shift-Klick einsetzen. Beim Zusammenführen belegter Reihen hat ein Computer Vorrang vor einem Terminal. Innerhalb derselben Geräteart bleibt bevorzugt die erweiterte Stufe, danach das erste Gerät in Reihenfolge; weitere Geräte werden ausgeworfen.
+Externe Computer verwenden jeweils einen lokalen Adapter pro verbundenem Pult. Ein zweiter Computer lässt sich nicht per Shift-Klick einsetzen. Befinden sich mehrere Altgeräte in derselben gültigen Reihe, hat ein Computer Vorrang vor einem Terminal. Innerhalb derselben Geräteart bleiben bevorzugt die erweiterte Stufe und danach das erste Gerät in Reihenfolge erhalten. Weitere Geräte werden ausgeworfen.
 
 Alte Computerblöcke werden beim Laden, alte Computerpultitems beim Platzieren automatisch übernommen.
 

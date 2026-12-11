@@ -15,6 +15,8 @@ Installiere die optionale Create:-Radars-Kombination aus [[Installation]]. Verwe
 
 Ein Pult ohne kleines oder großes **erweitertes** Display wird vom Data Link nicht als Monitor akzeptiert. Normale Displays bleiben reine Ausgaben und können keine Radar-Pseudo-Skriptquelle wählen.
 
+Im Quellstand **1.6.0** sind **5.1.1-1.21.1** und der Legacy-Pfad **0.4.9.4-1.21.1** geprüft. Für **5.0.3-1.21.1** bleibt der optionale CC-Radaradapter deaktiviert. Pultanzeigen und CraftOS starten weiterhin. [Technischer Versionsvertrag](https://github.com/TeutonStudio/CC-Aeroworks/blob/master/docs/create-radars-integration.md) · [Issue #50](https://github.com/TeutonStudio/CC-Aeroworks/issues/50)
+
 ## Verbindung einrichten
 
 1. Mit dem Data-Link-Gegenstand den Network Filterer auswählen und danach den Radar verbinden. Bloßes Angrenzen des Controllers am Radar genügt nicht.

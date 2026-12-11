@@ -1,0 +1,66 @@
+{
+  "result": "PASS",
+  "versions": {
+    "minecraft": "1.21.1",
+    "neoforge": "21.1.251",
+    "computercraft": "1.120.2",
+    "ccvisual": "0.2.1",
+    "cc_aeroworks": "1.6.0",
+    "teutonlib": "1.6.4"
+  },
+  "runs": {
+    "library": {
+      "channels-demo": "5912ead3151716291fb8292b19cb5eda540119957ee4833278bcd0bf52b50ca9",
+      "control-override-demo": "a372d2e12d8a2ddd5b0c3953bc7edbd765e7e5f216dd5b1a938c4b1e2a0446b9",
+      "dashboard": "394970191a2edfa0c643b4b196b0847c230e03539c109047d6748d5de0322dfa",
+      "embedded-console": "0ae499d3deb151f144e033b070f2b5572963528d01359bbdfc2951a6582d14c2",
+      "input-monitor": "93339180cf01ed2da273d3a663bce7aa7681a5f522948a1938504c58e49f417c",
+      "local-desk": "828340a60b72fb7369cc7ff34e34771c0ab7eb641a913c2939c0534f66fb8b37",
+      "multiblock-dashboard": "65fc65d927f170c524753496c29afbb0a835a9966a5422c44257f9fe5351ece3",
+      "network-basics": "4cf40f65a1993f862f03400bba82adf94aa2332414446b7f7ddbc9fe3154de1d",
+      "pixel-test": "4d681a5678eca024a71a999bc0102e2168b50d0767988fdbdd407f86f940b0a0",
+      "telemetry-dashboard": "0c68231526c1f98ec8f6e730f268077ef5653f3e938179701cd682713f92b13e",
+      "telemetry-read": "f5c9f75d478e73c7633f641364fc9698ae64457516db5d2c0a9d5df709d5860c",
+      "touch-test": "41dd6e99dfb6cae3f3d97a480f09b1b6ca6d018583b3c4152645ca50521c728f",
+      "wires-demo": "d7ca5722616d1d050c12def49fc75ee3b968bfe14cfb9a772c1af6dfdbf82d1a"
+    },
+    "wired-lua": {
+      "artifactSha256": "ee38d2126de0dec70fd9ee2ec8ba96ba88ffc2b9dcc85444e285b8b5b902736c",
+      "luaSha256": "ee38d2126de0dec70fd9ee2ec8ba96ba88ffc2b9dcc85444e285b8b5b902736c",
+      "result": "PASS",
+      "display": "42",
+      "displayWrites": "1",
+      "screenshot": "screenshots/wired-lua.png"
+    },
+    "wired-graphpack": {
+      "artifactSha256": "92a752014c5cfff65727c8b56c221f707e0f5ed5b17e8a67c5c99e905793cfb3",
+      "luaSha256": "ee38d2126de0dec70fd9ee2ec8ba96ba88ffc2b9dcc85444e285b8b5b902736c",
+      "result": "PASS",
+      "display": "42",
+      "displayWrites": "1",
+      "screenshot": "screenshots/wired-graphpack.png"
+    },
+    "embedded-lua": {
+      "artifactSha256": "2af55eaf52c1f8f3b814e2970b46ca14d234943e00371424e2fe50b301280b62",
+      "luaSha256": "2af55eaf52c1f8f3b814e2970b46ca14d234943e00371424e2fe50b301280b62",
+      "result": "PASS",
+      "display": "42",
+      "displayWrites": "1",
+      "screenshot": "screenshots/embedded-lua.png"
+    },
+    "embedded-graphpack": {
+      "artifactSha256": "f3168c03dd960f7c402ca3869fb1a0347ee946decb3eb3e49a932f87119a093c",
+      "luaSha256": "2af55eaf52c1f8f3b814e2970b46ca14d234943e00371424e2fe50b301280b62",
+      "result": "PASS",
+      "display": "42",
+      "displayWrites": "1",
+      "screenshot": "screenshots/embedded-graphpack.png"
+    },
+    "touchArtifact": {
+      "graphpackSha256": "8f4f7c3d475f6b1b4d0bde1e6c38996467f52c495c4361dc7dd82844897ee6c8",
+      "luaSha256": "41dd6e99dfb6cae3f3d97a480f09b1b6ca6d018583b3c4152645ca50521c728f"
+    },
+    "touchTap": "PASS x\u003d5 y\u003d4 width\u003d10 height\u003d7",
+    "touchDraw": "PASS eight connected pixels"
+  }
+}

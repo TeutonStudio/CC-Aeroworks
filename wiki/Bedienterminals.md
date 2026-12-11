@@ -49,6 +49,6 @@ Ein erweitertes Terminal aktiviert außerdem Touch der **erweiterten Pultdisplay
 
 `ControlDesk.getInfo()` meldet `device` als `none`, `computer`, `advanced_computer`, `terminal` oder `advanced_terminal`. `programmable` ist ausschließlich bei einem eingebetteten Computer wahr.
 
-Beim Abbau des Geräteträgers wandert das Gerät ins größere Reststück; bei Gleichstand nach links. Die letzte Steuereinheit droppt es zusätzlich. Beim Zusammenführen belegter Reihen bleibt ein Computer vor einem Terminal, innerhalb derselben Geräteart die erweiterte Stufe, danach das erste Gerät in Reihenfolge. Weitere Geräte werden ausgeworfen.
+Beim Abbau des Geräteträgers wandert das Gerät ins größere Reststück, bei Gleichstand nach links. Die letzte Steuereinheit lässt es fallen. Befinden sich mehrere Altgeräte in derselben gültigen Reihe, bleibt ein Computer vor einem Terminal, innerhalb derselben Geräteart die erweiterte Stufe, danach das erste Gerät in Reihenfolge. Weitere Geräte werden ausgeworfen.
 
 Siehe auch [[Computer-Steuerungspulte]] und die [technischen Terminaldetails](https://github.com/TeutonStudio/CC-Aeroworks/blob/master/docs/operator-terminals.md).

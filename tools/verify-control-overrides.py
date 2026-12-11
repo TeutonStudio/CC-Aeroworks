@@ -112,8 +112,10 @@ for required in (
     require(required in docs, f"control override docs must describe {required}")
 require("cc_aeroworks.controls" in api_docs and "cc_aeroworks.controls" in quick_ref,
         "main API docs and wiki quick reference must expose the controls module")
-require("controls.overrideBatch" in example and "controls.releaseAll" in example,
-        "example must demonstrate grouped authority and guaranteed release")
+require("controls.overrideBatch(commands, true)" in example and
+        "pcall(controls.release, command.desk, command.socket, command.channel)" in example and
+        "controls.releaseAll" not in example,
+        "example must acquire unowned channels as a batch and release only those targets")
 require("python3 tools/verify-control-overrides.py" in workflow,
         "repository workflow must run the control override verifier")
 

@@ -1,4 +1,8 @@
-# Project Status
+# Historischer Projektstatus
+
+Diese Bestandsaufnahme beschreibt den frühen Entwicklungsstand. Die aktuelle
+Pultadressierung steht unter [Steuerungspulte mit CC:Tweaked programmieren](peripheral-programming.md).
+Nachweise für aktuelle Builds liegen in [test-results](test-results/).
 
 ## Implementiert
 

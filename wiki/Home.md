@@ -15,6 +15,7 @@ CC-Aeroworks verbindet die Steuerungspulte von **Create: Aeroworks** mit **CC:Tw
 | Thema | Anleitung |
 |---|---|
 | Pultreihen, Geräteslot, Copycat-Stile und Create-Steuerungen | [[Computer-Steuerungspulte]] |
+| Pult-Demos und visuelle Programmierung | [[GraphStudio und CCVisual|GraphStudio-und-CCVisual]] |
 | Lokale und netzwerkweite Geräte | [[Peripheral-Netzwerk]] |
 | Kleine und große Displays, normale und erweiterte Stufen | [Displays und Rezepte](Programmierbare-Displays) |
 | Pixel, Farbe, Touch und Draw | [Display-API](API-Schnellreferenz) |
@@ -35,6 +36,4 @@ CC-Aeroworks verbindet die Steuerungspulte von **Create: Aeroworks** mit **CC:Tw
 
 [Downloads](https://github.com/TeutonStudio/CC-Aeroworks/releases) · [Modrinth](https://modrinth.com/mod/cc-aeroworks) · [Beispielprogramme](https://github.com/TeutonStudio/CC-Aeroworks/tree/master/examples/cc) · [Fehler melden](https://github.com/TeutonStudio/CC-Aeroworks/issues)
 
-Die Installationsanleitung und die technische Übersicht im Repository beschreiben **Release 1.5.5** mit NeoForge ab **21.1.251**, TeutonLib **1.6.x** und Sable ab **2.0.6**. Für ältere Releases gelten die Metadaten der jeweiligen JAR.
-
-Die neuen Ingame-Aufnahmen zeigen den lokalen Entwicklungsstand 1.5.4 mit TeutonLib 1.6.0. Die Rezeptgrafiken stammen aus 1.5.3.
+Die [[Installation]] nennt die Anforderungen für Release **1.5.5** und den Quellstand **1.6.0**. Die GraphStudio-Pult-Demos und der gemeinsame Lua-Katalog gehören zu **1.6.0**. Vorhandene Rezeptgrafiken dokumentieren den Aufbau von 1.5.3.

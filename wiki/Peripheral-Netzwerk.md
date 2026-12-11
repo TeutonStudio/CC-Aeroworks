@@ -5,7 +5,7 @@
 ![Ponder zeigt ein angeschlossenes Funkmodem und adressierbare Pultsegmente.](https://raw.githubusercontent.com/wiki/TeutonStudio/CC-Aeroworks/assets/screenshots/wiki-peripheral_search.png)
 
 
-Der eingebettete Computer behandelt den Pultverbund als Netzwerk aus einzelnen Desk-Adaptern. Er scannt die sechs Seiten jedes vollständig geladenen Pults und indexiert alle dort angebotenen CC:Tweaked-Peripherals.
+Der eingebettete Computer behandelt seine Pultreihe als Netzwerk aus einzelnen Desk-Adaptern. Er scannt die sechs Seiten jedes vollständig geladenen Pults und indexiert alle dort angebotenen CC:Tweaked-Peripherals. Benachbarte Reihen mit unterschiedlichen `assemblyId` bleiben getrennt. [[Pultreihe platzieren|Computer-Steuerungspulte#pultnetz]]
 
 ## Netzwerkgraph
 
@@ -26,7 +26,7 @@ print(network.id, network.state, network.revision)
 print(network.deskCount, network.peripheralCount)
 ```
 
-Die Netzwerk-ID wird aus Dimension und sortierten Desk-IDs abgeleitet. Sie bleibt deshalb bei einer reinen Positionsänderung stabil, ändert sich aber, wenn Pulte zum Verbund hinzukommen oder ihn verlassen.
+Bei einer expliziten Reihe geben `getNetwork().id` und `getNetwork().assemblyId` dieselbe persistente Reihen-ID zurück. Ein neues Pult übernimmt die ID der Reihe, an deren freiem Ende es platziert wird. Bei älteren Reihen ohne gespeicherte ID kann die Netzwerk-ID zunächst aus Dimension und Desk-IDs abgeleitet werden. Jede Desk-ID identifiziert weiterhin ein einzelnes Pult.
 
 Berührt dasselbe physische Peripheral mehrere Pultflächen, wird es nur einmal gezählt, sofern Blockposition, gemeldete Typmenge und CC:Tweaked-Identität übereinstimmen. Unterschiedliche seitenspezifische Capabilities bleiben getrennte Einträge.
 

@@ -4,13 +4,13 @@
 
 CC-Aeroworks turns **Create: Aeroworks** desks into programmable cockpits using **CC:Tweaked**. This guide covers setup, every user-facing feature and important limits. The detailed [[display guide|Displays-en]] and [[Lua API|API-en]] are also available in English.
 
-The installation baseline below is **CC-Aeroworks 1.5.5**, which requires NeoForge 21.1.251 or newer and TeutonLib 1.6.x. Older releases retain the dependency ranges reported by their own metadata.
+The installation baseline below is the published **1.5.5** release. The **1.6.0** source tree tests the shared Lua catalog and desk exports with TeutonLib **1.6.4**. See the [GraphStudio and CCVisual desk guide](https://github.com/TeutonStudio/CC-Aeroworks/wiki/GraphStudio-und-CCVisual) for wired and embedded setup, display handlers, and screenshots.
 
 ## Installation
 
 Install the mod and its dependencies on **both client and server**. Use Minecraft **1.21.1**, **NeoForge** and **Java 21**.
 
-| Required component | Release 1.5.5 baseline |
+| Required component | Published 1.5.5 baseline |
 |---|---|
 | NeoForge | 21.1.251 or newer for Minecraft 1.21.1 |
 | Create | 6.0.10; below 6.0.11 |
@@ -18,12 +18,12 @@ Install the mod and its dependencies on **both client and server**. Use Minecraf
 | Create: Aeronautics | 1.3.2; below 1.4.0 |
 | Sable | 2.0.6 or newer |
 | CC:Tweaked | 1.120.2 baseline; 1.119.0 to below 1.121.0 |
-| TeutonLib | 1.6.0 or newer, below 1.7.0 |
+| TeutonLib | 1.6.0 to below 1.7.0 |
 | Kotlin for Forge | 5.12.0 baseline; at least 5.11.0, below 6.0.0 |
 
 Download CC-Aeroworks from [GitHub Releases](https://github.com/TeutonStudio/CC-Aeroworks/releases) or [Modrinth](https://modrinth.com/mod/cc-aeroworks). Put the JARs in the instance's `mods` directory and remove duplicate versions. Check each dependency's own requirements too.
 
-Optional integrations are **CC: Terminals 0.1.1**, **Drive By Wire 0.2.9–0.3.x**, **Create: Radars 0.4.9.4+**, **Create: Train Functionality exactly 0.1.47**, and **Create: Simulated 1.3.2–1.3.x**. The radar runtime also needs its own dependencies, including Create Big Cannons and Ritchie's Projectile Library. See the [dependency manifest](https://github.com/TeutonStudio/CC-Aeroworks/blob/master/libs/dependencies.json).
+Optional integrations are **CC: Terminals 0.1.1**, **Drive By Wire 0.2.9–0.3.x**, **Create: Radars 0.4.9.4** (5.1.1 also supported by the 1.6.0 source tree), **Create: Train Functionality exactly 0.1.47**, and **Create: Simulated 1.3.2–1.3.x**. The radar runtime also needs its own dependencies, including Create Big Cannons and Ritchie's Projectile Library. See the [dependency manifest](https://github.com/TeutonStudio/CC-Aeroworks/blob/master/libs/dependencies.json).
 
 ## First program
 
@@ -80,7 +80,7 @@ A row supports one slot device and at most **64 fully loaded physical segments**
 
 Copycat frame and panel materials are applied across the loaded row. Each visible segment and active material zone needs its own material block. Insufficient materials or a partially loaded row leave the style unchanged. Paid materials remain associated with their segments and are returned once when removed; Creative mode produces no material returns.
 
-When the computer's carrier is broken, its device moves into the larger remaining part, with the left side winning a tie. The final desk drops the device. Computer ID, files, label, terminal size and stored channel definitions are preserved. When occupied rows join, computers take priority over terminals, advanced devices over normal devices of the same kind, then row order; extra devices are ejected with their data.
+When the computer's carrier is broken, its device moves into the larger remaining part, with the left side winning a tie. The final desk drops the device. Computer ID, files, label, terminal size and stored channel definitions are preserved. If the game finds multiple legacy devices in one valid row, computers take priority over terminals, followed by advanced devices of the same kind and then row order. Extra devices are ejected with their data.
 
 ## Peripheral network
 
@@ -301,7 +301,7 @@ The removed `cc_aeroworks:train_controls` item is not migrated; use native Creat
 | No computer interface | Sneak + right-click, insert a computer, then use its device button |
 | `peripherals` is missing | Embedded computer only; external computers use `peripheral` |
 | Neighbouring desks are missing | Explicit assembly membership, matching family, full loading and 64-segment limit |
-| Unexpected `find` result | Use `findAll` for iteration; `ControlDesk` always returns a table |
+| Unexpected `find` result | In the embedded API, use `findAll` for iteration. `peripherals.find("ControlDesk")` returns the address-keyed table for the current row. An external computer uses the standard CC:Tweaked `peripheral` API. |
 | Blank display | Mounted socket, raster dimensions and exclusive radar/Lua controller |
 | Touch does nothing | Advanced display plus advanced slot device, input assignment and console-control mode |
 | Radar has no data | Native Data Link/filterer setup, source uniqueness and loaded radar group |

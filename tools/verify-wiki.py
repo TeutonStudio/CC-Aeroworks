@@ -10,6 +10,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parents[1]
 WIKI = ROOT / 'wiki'
 MEDIA_PREFIX = 'https://raw.githubusercontent.com/wiki/TeutonStudio/CC-Aeroworks/'
+WIKI_PREFIX = 'https://github.com/TeutonStudio/CC-Aeroworks/wiki/'
 
 
 def slug(value):
@@ -33,6 +34,12 @@ def verify(require_all=False):
                 if anchor not in anchors:
                     errors.append(f'{page.name}: missing Wiki anchor {target}')
         for target in re.findall(r"(?<!!)\[[^\]]+\]\(([^)]+)\)", text):
+            if target.startswith(MEDIA_PREFIX):
+                relative = unquote(target.removeprefix(MEDIA_PREFIX))
+                if not (WIKI / relative).is_file():
+                    errors.append(f"{page.name}: missing linked Wiki asset {relative}")
+                continue
+            target = unquote(target.removeprefix(WIKI_PREFIX))
             if "://" in target or target.startswith("mailto:"):
                 continue
             name, _, anchor = target.partition("#")

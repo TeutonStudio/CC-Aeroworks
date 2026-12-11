@@ -7,7 +7,7 @@
 ![Eingesetzter Computer im Geräteslot der Modulübersicht.](https://raw.githubusercontent.com/wiki/TeutonStudio/CC-Aeroworks/assets/screenshots/wiki-device-slot.png)
 
 
-Normale Aeroworks-Steuereinheiten besitzen einen gemeinsamen Geräteslot pro verbundener Reihe. Er nimmt einen CC:Tweaked-Computer oder mit optionalem CC: Terminals ein Bedienterminal auf. Diese Seite beschreibt vor allem den Computerbetrieb; die Terminalvariante steht unter [[Bedienterminals]]. Der Computer verwaltet keinen monolithischen Multiblock-Peripheral mehr. Stattdessen indexiert er jedes verbundene Pult als eigenen Adapter und fasst alle benachbarten Peripherals in einem gemeinsamen Graphen zusammen.
+Eine verbundene Reihe von Aeroworks-Steuereinheiten besitzt einen gemeinsamen Geräteslot. Er nimmt einen CC:Tweaked-Computer oder mit optionalem CC: Terminals ein [[Bedienterminal|Bedienterminals]] auf. Der eingebettete Computer indexiert jedes Pult der Reihe unter seiner eigenen Adresse und erfasst dessen Nachbargeräte im gemeinsamen [[Peripheral-Netzwerk]].
 
 ## Varianten
 
@@ -18,6 +18,10 @@ Normale Aeroworks-Steuereinheiten besitzen einen gemeinsamen Geräteslot pro ver
 | Normales/erweitertes CC:-Terminals-Terminal | Bedienstation für einen externen Computer, optional |
 
 Die Computerfamilie bestimmt die Fähigkeiten des eingesetzten Computers. Erweiterte Slot-Geräte ermöglichen zusammen mit erweiterten Displays Touch. Beide Varianten verwenden dieselbe Netzwerk- und Ponder-Logik.
+
+## Texturen und Ressourcenpakete
+
+CC-Aeroworks 1.6.0 verwendet die Basismodelle der installierten Aeroworks-Mod. Silberne und goldene Alpha-Overlays kennzeichnen die Standard- und Advanced-Varianten. Ein aktives Ressourcenpaket mit eigener Basistextur oder eigenem Modell der jeweiligen Variante erhält Vorrang vor den Akzenten. Das gilt in der Welt, im Inventar und in der Multiblock-Vorschau. Beim Entfernen des Pakets stellt der Ressourcen-Neuladevorgang die Standardakzente wieder her.
 
 ## Einsetzen und Datenerhalt
 
@@ -46,7 +50,7 @@ Weitere Details stehen unter [[Bedienung]].
 
 ## Pultnetz
 
-Eine Reihe wird durch ihre persistente `assemblyId` festgelegt, nicht mehr allein durch Nachbarschaft. Mit einem kompatiblen Block in der Hand erscheinen Create-Platzierungspfeile an den freien Reihenenden. Pfeilklick oder seitliches Platzieren übernimmt Ausrichtung, Familie, Skin und Reihen-ID; Schleichen beginnt eine neue Reihe. Zwei gleich ausgerichtete Reihen dürfen daher direkt aneinandergrenzen. Eine Platzierung zwischen zwei Reihen übernimmt ausschließlich die angeklickte Seite.
+Eine Reihe wird durch ihre persistente `assemblyId` festgelegt. Halte einen kompatiblen Block in der Hand und benutze den Create-Platzierungspfeil an einem freien Reihenende oder platziere den Block direkt an dieser Stirnseite. Das neue Segment übernimmt Ausrichtung, Skin und Reihen-ID. Die Geometriefamilie (Pult oder Ständer) und der Boden- oder Deckenstatus müssen zusammenpassen. Schleichen beginnt eine eigene Reihe. Zwei gleich ausgerichtete Reihen dürfen direkt aneinandergrenzen. Eine Platzierung zwischen zwei Reihen übernimmt ausschließlich die angeklickte Seite.
 
 Native Create-Zugsteuerungen und Vorrichtungs-Steuerungen übernehmen bei seitlicher Platzierung an einem Bodenpult oder Steuerstand dessen Ausrichtung und Chassis. Das funktioniert in beiden Platzierungsreihenfolgen. Sie dürfen gemischt passende Pultabschnitte verbinden. Ohne verbleibendes passendes Ankerpult fällt ihre zusammenhängende Gruppe auf die normale Create-Darstellung zurück; Deckenpulte integrieren sie nicht.
 
@@ -59,7 +63,7 @@ Jedes echte Pult behält:
 - seine Module und Displays,
 - Peripherals an seinen sechs Seiten.
 
-Integrierte Zugsteuerungen und Vorrichtungs-Steuerungen zählen als physische Brückensegmente, aber nicht als Pulte: Sie besitzt keine Desk-ID, keine Desk-Adresse und keine Module. Modems, andere CC:Tweaked-Peripherals, Create:-Radars-Network-Filterer und Radar-Data-Links an diesem Segment werden trotzdem als Quellen des gemeinsamen Netzes gefunden.
+Integrierte Zugsteuerungen und Vorrichtungs-Steuerungen zählen als physische Brückensegmente. Desk-ID, Desk-Adresse und Module gehören zu den echten Pulten. Modems, andere CC:Tweaked-Peripherals, Create:-Radars-Network-Filterer und Radar-Data-Links an Brückensegmenten werden als Quellen des gemeinsamen Netzes gefunden.
 
 Der Computer darf links, mittig oder rechts stehen. Seine Position verändert die erreichbaren Geräte nicht. Das Netzwerk lädt keine Chunks nach und ist auf 64 vollständig geladene physische Segmente einschließlich Zug- und Vorrichtungs-Steuerungen begrenzt.
 
@@ -137,7 +141,7 @@ Der lokale Adapter greift nur auf dieses Pult zu. Netzwerkweite `getDesk...`-Met
 
 Ein Pultnetz darf höchstens einen eingesetzten Computer enthalten. Mehrere externe Computer an einem Wired-Modem-Netz bleiben davon unberührt.
 
-Ein zweiter Computer kann nicht per Shift-Klick eingesetzt werden. Beim Zusammenführen belegter Reihen hat ein Computer Vorrang vor einem Terminal; innerhalb derselben Geräteart bleibt bevorzugt die erweiterte Stufe, danach das erste Gerät in Reihenfolge. Weitere Geräte werden mitsamt ihren gespeicherten Daten ausgeworfen.
+Ein zweiter Computer kann nicht per Shift-Klick eingesetzt werden. Finden sich mehrere Altgeräte in derselben gültigen Reihe, hat ein Computer Vorrang vor einem Terminal. Innerhalb derselben Geräteart bleiben bevorzugt die erweiterte Stufe und danach das erste Gerät in Reihenfolge erhalten. Weitere Geräte werden mitsamt ihren gespeicherten Daten ausgeworfen.
 
 Beim Abbau des Trägers wandert der Computer ins größere verbleibende Reststück, bei Gleichstand nach links in der bisherigen Reihenordnung. Die letzte Steuereinheit droppt den Computer zusätzlich. Der Transfer verändert keine Module, Desk-IDs oder lokalen Einstellungen der verbleibenden Steuereinheiten. Chunkentladen verschiebt und droppt keinen Computer.
 

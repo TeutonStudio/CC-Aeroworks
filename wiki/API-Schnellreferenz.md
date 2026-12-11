@@ -7,16 +7,18 @@
 
 Diese Seite erklärt die Programmierung. Die vier Hardwarevarianten und ihre Rezeptgrafiken stehen unter [[Die vier Displays|Programmierbare-Displays]].
 
+Der Quellstand **1.6.0** liefert einen maschinenlesbaren Lua-Katalog für die Knotenpaletten von GraphStudio und CCVisual. [Visuelle Pultprogramme und Spielabnahme](https://github.com/TeutonStudio/CC-Aeroworks/wiki/GraphStudio-und-CCVisual)
+
 ## Zugriffswege
 
 | Eingebetteter Computer | Externer Computer |
 |---|---|
 | globale `peripherals`-, `channels`-, `controls`-, `wires`- und `telemetry`-APIs | lokales Peripheral `ControlDesk` |
-| sieht alle Pulte, Nachbargeräte, lokale Telemetrie und darf Steuerautorität übernehmen | sieht nur das direkt verbundene Pult |
+| sieht die einzelnen Pulte und Nachbargeräte der eigenen Reihe, lokale Telemetrie und darf Steuerautorität übernehmen | jedes direkt oder per Kabel verbundene Pult ist ein eigenes Peripheral |
 | kein Modem erforderlich | direkt oder über Wired Modem |
 | `cc_aeroworks_*`-Ereignisse | `cc_aeroworks_desk_input` |
 
-Die alte globale `aeroworks`-API und die netzwerkweiten `getDesk...`-Methoden sind nicht Teil des neuen Vertrags.
+Der gemeinsame Geräteslot gehört zur Pultreihe. Module und Displays bleiben am jeweiligen Pult und werden über dessen eigene Adresse angesprochen. Erweitere eine Reihe über den Create-Platzierungspfeil oder die passende freie Stirnseite. Schleichen beim Platzieren startet eine eigene Reihe. Benachbarte Reihen mit unterschiedlichen `assemblyId` bleiben getrennt. [[Pultreihe platzieren|Computer-Steuerungspulte#pultnetz]] · [[Benachbarte Pulte fehlen im Netzwerk|Fehlerbehebung#benachbarte-pulte-fehlen-im-netzwerk]]
 
 ## Dashboard Controller (optionales Create: Train Functionality 0.1.47)
 
@@ -36,7 +38,10 @@ local info = zug.getInfo()
 
 ```lua
 local desk = peripheral.find("ControlDesk")
+assert(desk, "Kein Steuerungspult verbunden")
 ```
+
+Dieser Aufruf weist der Variablen das erste gefundene Peripheral zu. Sind mehrere Pulte verkabelt, verwende `peripheral.getNames()` und `peripheral.wrap(name)`, um ein bestimmtes Pult zu wählen.
 
 Zusätzliche Typnamen:
 
@@ -84,7 +89,7 @@ clearDisplayBinding(socket)
 setControlScript(socket, path)
 ```
 
-Mit Create: Radars kommen `getRadarSources()` und `setRadarSource(socket, id)` hinzu. Mit eingesetztem CC:-Terminals-Gerät kommen der Typ `terminal` und die üblichen Terminalmethoden wie `write`, `getSize`, `setCursorPos`, `blit`, Farb- und Palettenzugriffe hinzu. `getInfo().device` beschreibt das Slot-Gerät, `programmable` dessen Computerrolle. Details stehen unter [[Bedienterminals]].
+Mit einem unterstützten Create:-Radars-Adapter kommen `getRadarSources()` und `setRadarSource(socket, id)` hinzu. Mit eingesetztem CC:-Terminals-Gerät kommen der Typ `terminal` und die üblichen Terminalmethoden wie `write`, `getSize`, `setCursorPos`, `blit`, Farb- und Palettenzugriffe hinzu. `getInfo().device` beschreibt das Slot-Gerät, `programmable` dessen Computerrolle. Details stehen unter [[Bedienterminals]].
 
 ## Globale `peripherals`-API
 
@@ -146,12 +151,19 @@ for address, modem in pairs(peripherals.findAll("endermodem")) do
 end
 ```
 
-`ControlDesk` ist eine Ausnahme und liefert immer alle Pulte als Tabelle:
+Im eingebetteten Modul liefert `peripherals.find("ControlDesk")` immer eine nach Position adressierte Tabelle der Pulte in der eigenen Reihe. Jedes Handle bedient die Module und Displays genau eines Pults.
 
 ```lua
-local desks = peripherals.find("ControlDesk")
-local desk = desks["12,64,-7"]
+local peripherals = require("cc_aeroworks.peripherals")
+local network = peripherals.getNetwork()
+print(network.state, network.assemblyId, network.deskCount)
+
+for address, desk in pairs(peripherals.find("ControlDesk")) do
+  print(address, desk.getInfo().id)
+end
 ```
+
+[[Peripheral-Netzwerk und Adressen|Peripheral-Netzwerk#pulte-finden]]
 
 ## Typnormalisierung
 
@@ -187,14 +199,14 @@ Metadaten:
 
 ```lua
 {
-  id = "stabile-uuid",
+  id = "desk-uuid",
+  assemblyId = "reihen-uuid",
   address = "12,64,-7",
   index = 2,
   x = 12,
   y = 64,
   z = -7,
   dimension = "minecraft:overworld",
-  space = "world", -- world | sable | contraption
   computer = false,
   variant = "control_desk",
   facing = "north",
@@ -237,9 +249,12 @@ Integrierte Create-Zugsteuerungen und Vorrichtungs-Steuerungen sind transparente
 
 ```lua
 {
+  id = "reihen-uuid",
+  assemblyId = "reihen-uuid",
   state = "active",
   revision = 12,
   dimension = "minecraft:overworld",
+  space = "world", -- world | sable | contraption
   deskCount = 4,
   peripheralCount = 3
 }
@@ -304,10 +319,12 @@ Methoden:
 getChannels()
 getState(deskId, socket, channel)
 override(deskId, socket, channel, value)
-overrideBatch(commands)
+overrideBatch(commands, onlyUnowned?)
 release(deskId, socket, channel)
 releaseAll()
 ```
+
+In 1.6.0 übernimmt `overrideBatch(commands, true)` nur freie Kanäle. Ein bereits belegter Kanal weist den gesamten Batch ab.
 
 Kontinuierliche Fahrzeugkanäle:
 

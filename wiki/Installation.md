@@ -40,7 +40,7 @@ Offizielle Bezugsquellen und die genaue Projekt-Baseline stehen im [Abhängigkei
 |---|---|---|
 | Drive By Wire | 0.2.9 bis unter 0.4; Baseline 0.3.0 | verkabelte Kanäle und Ziele |
 | CC: Terminals | ab 0.1.1, unter 0.2 | geschützte Bedienterminals im Slot |
-| Create: Radars | ab 0.4.9.4; Baseline 0.4.9.4-1.21.1 | Radarquellen für erweiterte Displays |
+| Create: Radars | 0.4.9.4-1.21.1 in 1.5.5; 5.1.1 zusätzlich im Quellstand 1.6.0 | Radarquellen für erweiterte Displays |
 | Create Big Cannons | ab 5.11.7, unter 5.12 | Laufzeit für die Radar-Kombination |
 | Ritchie's Projectile Library | Baseline 2.1.2 | Abhängigkeit von Create Big Cannons |
 | Create: Train Functionality | genau 0.1.47 | Dashboard Controller als Quelle und Peripheral |
@@ -57,12 +57,6 @@ Prüfe bei optionalen Mods auch deren eigene Abhängigkeiten. JEI ist als Rezept
 - Alte X/Y-Auflösungsschlüssel werden durch `display.ppb` ersetzt. Nach einer Rasteränderung müssen Pixelbilder neu gezeichnet werden.
 
 
-## Abbildungen und ältere Releases
+## Quellstand 1.6.0
 
-Die neuen Ingame-Abbildungen wurden mit dem lokalen Entwicklungsstand 1.5.4 und TeutonLib 1.6.0 aufgenommen.
-Release 1.5.5 benötigt ebenfalls TeutonLib 1.6.x und Sable ab 2.0.6 sowie NeoForge ab 21.1.251.
-Für ältere Releases gelten die Metadaten ihrer jeweiligen JAR. Die gemeinsame Computeroberfläche
-kann sich deshalb von einer älteren installierten Version unterscheiden.
-
-Die [technische Entwicklungsübersicht](https://github.com/TeutonStudio/CC-Aeroworks/blob/master/docs/overview-de.md)
-enthält die aktuelle lokale Baseline. Maßgeblich für die Installation bleiben die Metadaten deiner konkreten JAR.
+Der Quellstand für [[GraphStudio und CCVisual|GraphStudio-und-CCVisual]] verwendet Minecraft **1.21.1**, NeoForge **21.1.251**, CC:Tweaked **1.120.2**, Sable **2.0.6**, TeutonLib **1.6.4** und Kotlin for Forge **5.11.0** als Testbasis. CC-Aeroworks 1.6.0 erfordert TeutonLib ab **1.6.4** und unter **1.7.0**. Die Downloads für veröffentlichte Versionen stehen unter [CC-Aeroworks-Releases](https://github.com/TeutonStudio/CC-Aeroworks/releases) und [TeutonLib-Releases](https://github.com/TeutonStudio/TeutonLib/releases).
