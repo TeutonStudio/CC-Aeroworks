@@ -11,6 +11,8 @@
 - Fixed full 64-segment desk assemblies being rejected when a separate row touched either end.
 - Pinned the coordinated TeutonLib 1.6.4 and Kotlin for Forge 5.11.0 baseline. Component acceptance does not replace the deferred real Heli flight and automatic-landing acceptance.
 
+[Verification and remaining release requirements](docs/test-results/release-1.6.0.md)
+
 ## 1.5.5 — 2026-11-21
 
 - Raised the NeoForge build and runtime minimum to 21.1.251 and pinned the matching local TeutonLib 1.6.0 artifact; the supported TeutonLib range remains `[1.6.0,1.7.0)`.
