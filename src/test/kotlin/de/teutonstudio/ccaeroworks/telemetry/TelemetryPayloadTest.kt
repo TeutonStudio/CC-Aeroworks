@@ -6,6 +6,13 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class TelemetryPayloadTest {
+    @Test fun rotorRpmRetainsSignAndRejectsInvalidMeasurements() {
+        assertEquals(-128.0, KineticSpeedTelemetryPayload(-128.0).toLua()["rpm"])
+        assertEquals(0.0, KineticSpeedTelemetryPayload(0.0).toLua()["rpm"])
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException::class.java) { KineticSpeedTelemetryPayload(Double.NaN) }
+        org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException::class.java) { KineticSpeedTelemetryPayload(Double.POSITIVE_INFINITY) }
+    }
+
     @Test
     fun fillLevelExposesRawRangeFractionAndPercent() {
         val payload = FillLevelTelemetryPayload(

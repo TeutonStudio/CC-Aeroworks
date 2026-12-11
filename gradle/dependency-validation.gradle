@@ -2,7 +2,9 @@ import groovy.json.JsonSlurper
 import java.security.MessageDigest
 import java.util.regex.Pattern
 
-final File dependencyManifest = rootProject.file('libs/dependencies.json')
+final File dependencyManifest = rootProject.file(
+    providers.gradleProperty('mod_dependency_manifest').orElse('libs/dependencies.json').get()
+)
 final String configuredDependencyDir = providers.gradleProperty('mod_dependency_dir').orElse('libs').get()
 final File modDependencyDirectory = rootProject.file(configuredDependencyDir)
 

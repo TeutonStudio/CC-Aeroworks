@@ -222,12 +222,14 @@ Die logische Richtungssicht verwendet Redstone-Stärken `0..15`. Details zu Grup
 getChannels()
 getState(deskId, socket, channel)
 override(deskId, socket, channel, value)
-overrideBatch(commands)
+overrideBatch(commands, onlyUnowned?)
 release(deskId, socket, channel)
 releaseAll()
 ```
 
 Werte liegen im Bereich `-15..15`. Overrides sind Laufzeitzustand und werden bei ungültigem Netzwerk oder Computer-Aus fail-safe freigegeben. Siehe `control-overrides.md`.
+
+Mit `overrideBatch(commands, true)` übernimmt der Batch ausschließlich freie Kanäle. Ist einer bereits belegt, wird der Batch abgewiesen.
 
 ## `wires`: direkte Wire-Ausgänge
 

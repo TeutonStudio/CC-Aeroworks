@@ -22,13 +22,15 @@ object DeskDisplayModels {
 
     data class Segment(val model: PartialModel, val x: Double, val z: Double)
 
+    // Socket-local -Z points toward the upper edge from the operator's seat.
+    // Keep the seven-segment top/bottom convention for every desk rotation.
     private val segments = mapOf(
-        'a' to Segment(HORIZONTAL, 0.0, 0.14),
-        'b' to Segment(VERTICAL, 0.09, 0.07),
-        'c' to Segment(VERTICAL, 0.09, -0.07),
-        'd' to Segment(HORIZONTAL, 0.0, -0.14),
-        'e' to Segment(VERTICAL, -0.09, -0.07),
-        'f' to Segment(VERTICAL, -0.09, 0.07),
+        'a' to Segment(HORIZONTAL, 0.0, -0.14),
+        'b' to Segment(VERTICAL, 0.09, -0.07),
+        'c' to Segment(VERTICAL, 0.09, 0.07),
+        'd' to Segment(HORIZONTAL, 0.0, 0.14),
+        'e' to Segment(VERTICAL, -0.09, 0.07),
+        'f' to Segment(VERTICAL, -0.09, -0.07),
         'g' to Segment(HORIZONTAL, 0.0, 0.0)
     )
 

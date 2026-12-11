@@ -8,6 +8,18 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class RadarDisplaySnapshotTest {
+    @Test fun modernNativeStateIsCopiedAndAffectsContentIdentity() {
+        val native = CompoundTag().apply { putString("SelectedEntity", "target"); putInt("RadarCount", 2) }
+        val original = RadarDisplaySnapshot(true, true, BlockPos.ZERO, 128.0, CompoundTag(), "target",
+            CompoundTag(), 0, 20, RadarLinkStatus.ACTIVE, nativeMonitorState = native)
+        val received = RadarDisplaySnapshot.fromTag(original.toTag(), 22)
+        assertEquals(native, received.nativeMonitorState)
+        assertTrue(original.sameContentAs(received))
+        received.nativeMonitorState!!.putInt("RadarCount", 3)
+        assertFalse(original.sameContentAs(received))
+        assertEquals(2, native.getInt("RadarCount"))
+    }
+
     @Test
     fun roundTripUsesClientReceiptTimeInsteadOfComparingServerAndClientClocks() {
         val original = RadarDisplaySnapshot(

@@ -43,7 +43,7 @@ object ControlDeskPeripheralRegistry {
         event.registerBlockEntity(PeripheralCapability.get(), type) { blockEntity, _ ->
             synchronized(peripherals) {
                 peripherals.getOrPut(blockEntity) { ControlDeskPeripheralFactory.create(blockEntity) }
-            }
+            }.also(ControlDeskPeripheral::refreshTerminal)
         }
     }
 

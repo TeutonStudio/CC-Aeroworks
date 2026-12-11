@@ -46,7 +46,7 @@ def require(condition: bool, message: str) -> None:
 
 
 def class_body(source: str, class_name: str) -> str:
-    match = re.search(rf"\bclass\s+{re.escape(class_name)}\b[^{{]*{{", source)
+    match = re.search(rf"\b(?:class|object)\s+{re.escape(class_name)}\b[^{{]*{{", source)
     require(match is not None, f"Could not find class {class_name}")
     start = match.end() - 1
     depth = 0

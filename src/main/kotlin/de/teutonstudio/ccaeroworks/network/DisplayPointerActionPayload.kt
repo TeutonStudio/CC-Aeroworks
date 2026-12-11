@@ -134,7 +134,7 @@ data class DisplayPointerActionPayload(
                 "server",
                 "accepted $descriptor -> pixel=${touch.x},${touch.y}/${touch.width}x${touch.height} reachableMembers=$reachableMembers"
             )
-            DeskDisplayInputDispatcher.dispatch(desk, touch, payload.action)
+            DeskDisplayInputDispatcher.dispatch(desk, touch, payload.action, player)
         }
 
         internal fun clearPlayerState(playerId: UUID) {

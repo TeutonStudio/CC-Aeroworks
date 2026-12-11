@@ -1,5 +1,6 @@
 package de.teutonstudio.ccaeroworks.telemetry
 
+import com.simibubi.create.content.kinetics.base.KineticBlockEntity
 import com.simibubi.create.api.registry.CreateBuiltInRegistries
 import com.simibubi.create.content.redstone.displayLink.DisplayLinkContext
 import com.simibubi.create.content.redstone.smartObserver.SmartObserverBlockEntity
@@ -21,6 +22,7 @@ internal object CreateTelemetryDecoder {
         val displayText = text.map { it.string }
 
         return when (sourceId?.namespace to sourceId?.path) {
+            "create" to "kinetic_speed" -> decodeKineticSpeed(context, sourceType, displayText)
             "create" to "fill_level" -> decodeFillLevel(context, sourceType, displayText)
             "create" to "count_items" -> decodeItemCount(context, sourceType, displayText)
             "create" to "list_items" -> decodeItemList(context, sourceType, displayText)
@@ -28,6 +30,14 @@ internal object CreateTelemetryDecoder {
             "create" to "list_fluids" -> decodeFluidList(context, sourceType, displayText)
             else -> unsupported(sourceType, displayText)
         }
+    }
+
+    private fun decodeKineticSpeed(context: DisplayLinkContext, sourceType: String, displayText: List<String>): DecodedTelemetry {
+        val source = context.getSourceBlockEntity() as? KineticBlockEntity
+            ?: return unsupported(sourceType, displayText)
+        val rpm = source.speed.toDouble()
+        if (!rpm.isFinite()) return unsupported(sourceType, displayText)
+        return DecodedTelemetry(sourceType, true, KineticSpeedTelemetryPayload(rpm), displayText)
     }
 
     private fun decodeFillLevel(

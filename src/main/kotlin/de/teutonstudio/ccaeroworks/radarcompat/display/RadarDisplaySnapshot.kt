@@ -45,9 +45,11 @@ data class RadarDisplaySnapshot(
      * intentionally not serialized: server and client gameTime are independent
      * clocks and must never be compared for display freshness.
      */
-    val receivedAtClientTick: Long = -1L
+    val receivedAtClientTick: Long = -1L,
+    val nativeMonitorState: CompoundTag? = null
 ) {
     fun toTag(): CompoundTag = CompoundTag().apply {
+        nativeMonitorState?.let { put("nativeMonitorState", it.copy()) }
         putBoolean("connected", connected)
         putBoolean("operational", operational)
         radarPos?.let { put("radarPos", NbtUtils.writeBlockPos(it)) }
@@ -70,7 +72,8 @@ data class RadarDisplaySnapshot(
             selectedTrackId == other.selectedTrackId &&
             nativeTracks == other.nativeTracks &&
             trackCount == other.trackCount &&
-            status == other.status
+            status == other.status &&
+            nativeMonitorState == other.nativeMonitorState
 
     companion object {
         const val MAX_SYNCED_TRACKS: Int = 256
@@ -145,7 +148,8 @@ data class RadarDisplaySnapshot(
                 },
                 updatedAt = tag.getLong("updatedAt"),
                 status = RadarLinkStatus.fromTag(tag.getString("status"), connected),
-                receivedAtClientTick = receivedAtClientTick
+                receivedAtClientTick = receivedAtClientTick,
+                nativeMonitorState = tag.takeIf { it.contains("nativeMonitorState", Tag.TAG_COMPOUND.toInt()) }?.getCompound("nativeMonitorState")?.copy()
             )
         }
     }

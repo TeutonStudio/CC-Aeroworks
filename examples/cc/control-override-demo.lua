@@ -1,7 +1,7 @@
 -- Purpose: temporarily override one or more discovered native Aeroworks control channels as one batch.
 -- Runs on: an embedded ComputerControlDesk computer.
 -- Requires: cc_aeroworks.controls and at least one native control channel.
--- Side effect: moves the selected controls briefly, then releases every override owned by this computer.
+-- Side effect: moves the selected controls briefly, then releases only the overrides acquired by this demo.
 
 local controls = require("cc_aeroworks.controls")
 
@@ -58,24 +58,23 @@ for _, channel in ipairs(selected) do
   })
 end
 
+local applied = controls.overrideBatch(commands, true)
 local ok, err = pcall(function()
-  local applied = controls.overrideBatch(commands)
   print(string.format("Grouped override active: %d channel(s) = %d", applied, value))
   sleep(2)
 end)
 
--- This demo intentionally owns the complete override lifetime. Always release all authority even
--- when overrideBatch or the work performed while authority is held raises an error.
-local released, releaseResult = pcall(controls.releaseAll)
-if released then
-  print(string.format("Released %d control override(s).", tonumber(releaseResult) or 0))
-else
-  printError("Could not release control overrides: " .. tostring(releaseResult))
+local released, releaseError = 0, nil
+for _, command in ipairs(commands) do
+  local success, result = pcall(controls.release, command.desk, command.socket, command.channel)
+  if success then
+    if result then released = released + 1 end
+  else
+    releaseError = releaseError or result
+    printError("Could not release control override: " .. tostring(result))
+  end
 end
+print(string.format("Released %d control override(s).", released))
 
-if not ok then
-  error(err, 0)
-end
-if not released then
-  error(releaseResult, 0)
-end
+if not ok then error(err, 0) end
+if releaseError then error(releaseError, 0) end

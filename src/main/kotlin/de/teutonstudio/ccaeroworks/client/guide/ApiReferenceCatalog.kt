@@ -117,6 +117,7 @@ object ApiReferenceCatalog {
                 "isColour() -> boolean [CC: Terminals]",
                 "blit(text: string, textColours: string, backgroundColours: string) -> void [CC: Terminals]",
                 "setPaletteColour(colour: integer, red: number, green: number, blue: number) -> void [CC: Terminals]",
+                "setPaletteColour(colour: integer, rgb: integer) -> void [CC: Terminals]",
                 "getPaletteColour(colour: integer) -> (red: number, green: number, blue: number) [CC: Terminals]"
             ),
             source = ApiSourceContract(
@@ -238,7 +239,7 @@ object ApiReferenceCatalog {
                 "getChannels() -> table[]",
                 "getState(deskId: string, socket: string|integer, channel: string) -> table",
                 "override(deskId: string, socket: string|integer, channel: string, value: integer[-15..15]) -> table",
-                "overrideBatch(commands: table[]) -> integer",
+                "overrideBatch(commands: table[], onlyUnowned?: boolean) -> integer",
                 "release(deskId: string, socket: string|integer, channel: string) -> boolean",
                 "releaseAll() -> integer"
             ),

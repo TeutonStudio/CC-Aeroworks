@@ -1,0 +1,5796 @@
+{
+  "schema": 2,
+  "mod": "cc_aeroworks",
+  "version": "1.6.0",
+  "contexts": [
+    {
+      "id": "control_desk",
+      "name": "ControlDesk",
+      "availability": "LOCAL DESK · EXTERNAL CC:TWEAKED",
+      "receiver": "peripheral",
+      "api": "ControlDesk"
+    },
+    {
+      "id": "desk_handle",
+      "name": "Desk handle",
+      "availability": "EMBEDDED · peripherals.find(\"ControlDesk\")",
+      "receiver": "handle",
+      "api": "DeskHandle"
+    },
+    {
+      "id": "contraption_control",
+      "name": "ContraptionControl",
+      "availability": "LOCAL + EMBEDDED · STATIONARY + MOVING CREATE CONTRAPTION",
+      "receiver": "peripheral",
+      "api": "ContraptionControl"
+    },
+    {
+      "id": "dashboard_controller",
+      "name": "DashboardController",
+      "availability": "LOCAL + EMBEDDED · CREATE: TRAIN FUNCTIONALITY",
+      "receiver": "peripheral",
+      "api": "DashboardController"
+    },
+    {
+      "id": "peripherals",
+      "name": "peripherals",
+      "availability": "EMBEDDED · GLOBAL + MODULE",
+      "receiver": "module",
+      "api": "cc_aeroworks.peripherals",
+      "global": "peripherals"
+    },
+    {
+      "id": "channels",
+      "name": "channels",
+      "availability": "EMBEDDED · GLOBAL + MODULE · HIGH LEVEL",
+      "receiver": "module",
+      "api": "cc_aeroworks.channels",
+      "global": "channels"
+    },
+    {
+      "id": "controls",
+      "name": "controls",
+      "availability": "EMBEDDED · GLOBAL + MODULE · NATIVE -15..15",
+      "receiver": "module",
+      "api": "cc_aeroworks.controls",
+      "global": "controls"
+    },
+    {
+      "id": "wires",
+      "name": "wires",
+      "availability": "EMBEDDED · GLOBAL + MODULE · DRIVE BY WIRE CABLE · MOD REQUIRED FOR OUTPUT",
+      "receiver": "module",
+      "api": "cc_aeroworks.wires",
+      "global": "wires"
+    },
+    {
+      "id": "telemetry",
+      "name": "telemetry",
+      "availability": "EMBEDDED · GLOBAL + MODULE",
+      "receiver": "module",
+      "api": "cc_aeroworks.telemetry",
+      "global": "telemetry"
+    },
+    {
+      "id": "dock_handle",
+      "name": "Dock handle",
+      "availability": "EMBEDDED · telemetry.getDock(...) · CREATE: SIMULATED",
+      "receiver": "handle",
+      "api": "DockHandle"
+    },
+    {
+      "id": "display",
+      "name": "display",
+      "availability": "DISPLAY SCRIPT · MODULE",
+      "receiver": "module",
+      "api": "display"
+    },
+    {
+      "id": "touchdisplay",
+      "name": "touchdisplay",
+      "availability": "DISPLAY SCRIPT · MODULE · ADVANCED COMPUTER / TERMINAL",
+      "receiver": "module",
+      "api": "touchdisplay"
+    },
+    {
+      "id": "radar_control_desk",
+      "name": "ControlDesk + Create: Radars",
+      "availability": "LOCAL DESK · OPTIONAL",
+      "receiver": "peripheral",
+      "api": "ControlDesk"
+    },
+    {
+      "id": "contraption_control_handle",
+      "name": "ContraptionControl handle",
+      "availability": "EMBEDDED · STATIONARY OR MOVING CONTRAPTION",
+      "receiver": "handle",
+      "api": "ContraptionControlHandle"
+    },
+    {
+      "id": "dashboard_controller_handle",
+      "name": "DashboardController handle",
+      "availability": "EMBEDDED · CREATE: TRAIN FUNCTIONALITY",
+      "receiver": "handle",
+      "api": "DashboardControllerHandle"
+    },
+    {
+      "id": "mobile_redstone_relay",
+      "name": "Redstone Relay handle",
+      "availability": "EMBEDDED · MOVING CONTRAPTION",
+      "receiver": "handle",
+      "api": "MobileRedstoneRelayHandle"
+    },
+    {
+      "id": "mobile_peripherals",
+      "name": "peripherals (moving)",
+      "availability": "EMBEDDED · MOVING CONTRAPTION",
+      "receiver": "module",
+      "api": "cc_aeroworks.peripherals",
+      "global": "peripherals"
+    },
+    {
+      "id": "mobile_telemetry",
+      "name": "telemetry (moving)",
+      "availability": "EMBEDDED · MOVING CONTRAPTION",
+      "receiver": "module",
+      "api": "cc_aeroworks.mobile_telemetry",
+      "global": "telemetry"
+    },
+    {
+      "id": "external_desk_handle",
+      "name": "ControlDesk handle",
+      "availability": "EXTERNAL CC:TWEAKED",
+      "receiver": "handle",
+      "api": "ControlDesk"
+    },
+    {
+      "id": "peripheral_handle",
+      "name": "Peripheral handle",
+      "availability": "EMBEDDED · DISCOVERED DEVICE",
+      "receiver": "handle",
+      "api": "PeripheralHandle"
+    },
+    {
+      "id": "wired_network",
+      "name": "wired_network",
+      "availability": "EMBEDDED · MOVING CONTRAPTION · NETWORK CARRIER",
+      "receiver": "peripheral",
+      "api": "wired_network"
+    },
+    {
+      "id": "discovery",
+      "name": "ControlDesk discovery",
+      "availability": "EXTERNAL CC:TWEAKED",
+      "receiver": "global",
+      "api": "peripheral"
+    }
+  ],
+  "functions": [
+    {
+      "id": "control_desk.getInfo",
+      "context": "control_desk",
+      "method": "getInfo",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.getSocketCount",
+      "context": "control_desk",
+      "method": "getSocketCount",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.getSockets",
+      "context": "control_desk",
+      "method": "getSockets",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.getModules",
+      "context": "control_desk",
+      "method": "getModules",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.getModule",
+      "context": "control_desk",
+      "method": "getModule",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.getInput",
+      "context": "control_desk",
+      "method": "getInput",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer|table<string,integer>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.getInputs",
+      "context": "control_desk",
+      "method": "getInputs",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<integer,integer|table<string,integer>>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.getDisplays",
+      "context": "control_desk",
+      "method": "getDisplays",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.getDisplay",
+      "context": "control_desk",
+      "method": "getDisplay",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.setDisplayText",
+      "context": "control_desk",
+      "method": "setDisplayText",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "control_desk.setDisplayNumber",
+      "context": "control_desk",
+      "method": "setDisplayNumber",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "zeroPad",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "control_desk.clearDisplay",
+      "context": "control_desk",
+      "method": "clearDisplay",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [],
+      "effect": true
+    },
+    {
+      "id": "control_desk.clearDisplays",
+      "context": "control_desk",
+      "method": "clearDisplays",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "control_desk.getDisplaySize",
+      "context": "control_desk",
+      "method": "getDisplaySize",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.setDisplayResolution",
+      "context": "control_desk",
+      "method": "setDisplayResolution",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "ppb",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "control_desk.getDisplayPixel",
+      "context": "control_desk",
+      "method": "getDisplayPixel",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.setDisplayPixel",
+      "context": "control_desk",
+      "method": "setDisplayPixel",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "control_desk.setDisplayPixelBatch",
+      "context": "control_desk",
+      "method": "setDisplayPixelBatch",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "points",
+          "type": "table[]"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "control_desk.setDisplayPixels",
+      "context": "control_desk",
+      "method": "setDisplayPixels",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "rows",
+          "type": "string[]"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string[]"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "control_desk.clearDisplayPixels",
+      "context": "control_desk",
+      "method": "clearDisplayPixels",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [],
+      "effect": true
+    },
+    {
+      "id": "control_desk.getDisplayColor",
+      "context": "control_desk",
+      "method": "getDisplayColor",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.setDisplayColor",
+      "context": "control_desk",
+      "method": "setDisplayColor",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "color",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "control_desk.getDisplayBinding",
+      "context": "control_desk",
+      "method": "getDisplayBinding",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "control_desk.setDisplayTouchScript",
+      "context": "control_desk",
+      "method": "setDisplayTouchScript",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "path",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "control_desk.setControlScript",
+      "context": "control_desk",
+      "method": "setControlScript",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "path",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "control_desk.clearDisplayBinding",
+      "context": "control_desk",
+      "method": "clearDisplayBinding",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "control_desk.write",
+      "context": "control_desk",
+      "method": "write",
+      "arguments": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.scroll",
+      "context": "control_desk",
+      "method": "scroll",
+      "arguments": [
+        {
+          "name": "lines",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.getCursorPos",
+      "context": "control_desk",
+      "method": "getCursorPos",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.setCursorPos",
+      "context": "control_desk",
+      "method": "setCursorPos",
+      "arguments": [
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.getCursorBlink",
+      "context": "control_desk",
+      "method": "getCursorBlink",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.setCursorBlink",
+      "context": "control_desk",
+      "method": "setCursorBlink",
+      "arguments": [
+        {
+          "name": "blink",
+          "type": "boolean"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.getSize",
+      "context": "control_desk",
+      "method": "getSize",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "width",
+          "type": "integer"
+        },
+        {
+          "name": "height",
+          "type": "integer"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.clear",
+      "context": "control_desk",
+      "method": "clear",
+      "arguments": [],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.clearLine",
+      "context": "control_desk",
+      "method": "clearLine",
+      "arguments": [],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.getTextColour",
+      "context": "control_desk",
+      "method": "getTextColour",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.setTextColour",
+      "context": "control_desk",
+      "method": "setTextColour",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.getBackgroundColour",
+      "context": "control_desk",
+      "method": "getBackgroundColour",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.setBackgroundColour",
+      "context": "control_desk",
+      "method": "setBackgroundColour",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.isColour",
+      "context": "control_desk",
+      "method": "isColour",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.blit",
+      "context": "control_desk",
+      "method": "blit",
+      "arguments": [
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "textColours",
+          "type": "string"
+        },
+        {
+          "name": "backgroundColours",
+          "type": "string"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.setPaletteColour",
+      "context": "control_desk",
+      "method": "setPaletteColour",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        },
+        {
+          "name": "red",
+          "type": "number"
+        },
+        {
+          "name": "green",
+          "type": "number"
+        },
+        {
+          "name": "blue",
+          "type": "number"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.setPaletteColour.2",
+      "context": "control_desk",
+      "method": "setPaletteColour",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        },
+        {
+          "name": "rgb",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.getPaletteColour",
+      "context": "control_desk",
+      "method": "getPaletteColour",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "red",
+          "type": "number"
+        },
+        {
+          "name": "green",
+          "type": "number"
+        },
+        {
+          "name": "blue",
+          "type": "number"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.getTextColor",
+      "context": "control_desk",
+      "method": "getTextColor",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.setTextColor",
+      "context": "control_desk",
+      "method": "setTextColor",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.getBackgroundColor",
+      "context": "control_desk",
+      "method": "getBackgroundColor",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.setBackgroundColor",
+      "context": "control_desk",
+      "method": "setBackgroundColor",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.isColor",
+      "context": "control_desk",
+      "method": "isColor",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.setPaletteColor",
+      "context": "control_desk",
+      "method": "setPaletteColor",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        },
+        {
+          "name": "red",
+          "type": "number"
+        },
+        {
+          "name": "green",
+          "type": "number"
+        },
+        {
+          "name": "blue",
+          "type": "number"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.setPaletteColor.2",
+      "context": "control_desk",
+      "method": "setPaletteColor",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        },
+        {
+          "name": "rgb",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "control_desk.getPaletteColor",
+      "context": "control_desk",
+      "method": "getPaletteColor",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "red",
+          "type": "number"
+        },
+        {
+          "name": "green",
+          "type": "number"
+        },
+        {
+          "name": "blue",
+          "type": "number"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "desk_handle.getInfo",
+      "context": "desk_handle",
+      "method": "getInfo",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.getSocketCount",
+      "context": "desk_handle",
+      "method": "getSocketCount",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.getSockets",
+      "context": "desk_handle",
+      "method": "getSockets",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.getModules",
+      "context": "desk_handle",
+      "method": "getModules",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.getModule",
+      "context": "desk_handle",
+      "method": "getModule",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.getInput",
+      "context": "desk_handle",
+      "method": "getInput",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer|table<string,integer>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.getInputs",
+      "context": "desk_handle",
+      "method": "getInputs",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<integer,integer|table<string,integer>>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.getDisplays",
+      "context": "desk_handle",
+      "method": "getDisplays",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.getDisplay",
+      "context": "desk_handle",
+      "method": "getDisplay",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.setDisplayText",
+      "context": "desk_handle",
+      "method": "setDisplayText",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "desk_handle.setDisplayNumber",
+      "context": "desk_handle",
+      "method": "setDisplayNumber",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "zeroPad",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "desk_handle.clearDisplay",
+      "context": "desk_handle",
+      "method": "clearDisplay",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [],
+      "effect": true
+    },
+    {
+      "id": "desk_handle.clearDisplays",
+      "context": "desk_handle",
+      "method": "clearDisplays",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "desk_handle.getDisplaySize",
+      "context": "desk_handle",
+      "method": "getDisplaySize",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.setDisplayResolution",
+      "context": "desk_handle",
+      "method": "setDisplayResolution",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "ppb",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "desk_handle.getDisplayPixel",
+      "context": "desk_handle",
+      "method": "getDisplayPixel",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.setDisplayPixel",
+      "context": "desk_handle",
+      "method": "setDisplayPixel",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "desk_handle.setDisplayPixelBatch",
+      "context": "desk_handle",
+      "method": "setDisplayPixelBatch",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "points",
+          "type": "table[]"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "desk_handle.setDisplayPixels",
+      "context": "desk_handle",
+      "method": "setDisplayPixels",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "rows",
+          "type": "string[]"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string[]"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "desk_handle.clearDisplayPixels",
+      "context": "desk_handle",
+      "method": "clearDisplayPixels",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [],
+      "effect": true
+    },
+    {
+      "id": "desk_handle.getDisplayColor",
+      "context": "desk_handle",
+      "method": "getDisplayColor",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.setDisplayColor",
+      "context": "desk_handle",
+      "method": "setDisplayColor",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "color",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "desk_handle.getPeripherals",
+      "context": "desk_handle",
+      "method": "getPeripherals",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,handle>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.find",
+      "context": "desk_handle",
+      "method": "find",
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "handle|table<string,handle>|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.findAll",
+      "context": "desk_handle",
+      "method": "findAll",
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,handle>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "desk_handle.wrap",
+      "context": "desk_handle",
+      "method": "wrap",
+      "arguments": [
+        {
+          "name": "side",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "handle|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control.getInfo",
+      "context": "contraption_control",
+      "method": "getInfo",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control.getState",
+      "context": "contraption_control",
+      "method": "getState",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control.getFilter",
+      "context": "contraption_control",
+      "method": "getFilter",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control.isEnabled",
+      "context": "contraption_control",
+      "method": "isEnabled",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control.setEnabled",
+      "context": "contraption_control",
+      "method": "setEnabled",
+      "arguments": [
+        {
+          "name": "enabled",
+          "type": "boolean"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "contraption_control.toggle",
+      "context": "contraption_control",
+      "method": "toggle",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "contraption_control.getFloors",
+      "context": "contraption_control",
+      "method": "getFloors",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control.getSelectedFloor",
+      "context": "contraption_control",
+      "method": "getSelectedFloor",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control.selectFloor",
+      "context": "contraption_control",
+      "method": "selectFloor",
+      "arguments": [
+        {
+          "name": "indexOrName",
+          "type": "integer|string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "dashboard_controller.setThrottle",
+      "context": "dashboard_controller",
+      "method": "setThrottle",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "number[-1..1]"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "number"
+        }
+      ],
+      "effect": true,
+      "mod": "create_train_functionality"
+    },
+    {
+      "id": "dashboard_controller.setSteer",
+      "context": "dashboard_controller",
+      "method": "setSteer",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "number[-1..1]"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "number"
+        }
+      ],
+      "effect": true,
+      "mod": "create_train_functionality"
+    },
+    {
+      "id": "dashboard_controller.setBrake",
+      "context": "dashboard_controller",
+      "method": "setBrake",
+      "arguments": [
+        {
+          "name": "active",
+          "type": "boolean"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true,
+      "mod": "create_train_functionality"
+    },
+    {
+      "id": "dashboard_controller.setStation",
+      "context": "dashboard_controller",
+      "method": "setStation",
+      "arguments": [
+        {
+          "name": "active",
+          "type": "boolean"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true,
+      "mod": "create_train_functionality"
+    },
+    {
+      "id": "dashboard_controller.getState",
+      "context": "dashboard_controller",
+      "method": "getState",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false,
+      "mod": "create_train_functionality"
+    },
+    {
+      "id": "dashboard_controller.getInfo",
+      "context": "dashboard_controller",
+      "method": "getInfo",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false,
+      "mod": "create_train_functionality"
+    },
+    {
+      "id": "peripherals.find",
+      "context": "peripherals",
+      "method": "find",
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "handle|table<string,handle>|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "peripherals.findAll",
+      "context": "peripherals",
+      "method": "findAll",
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,handle>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "peripherals.wrap",
+      "context": "peripherals",
+      "method": "wrap",
+      "arguments": [
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        },
+        {
+          "name": "z",
+          "type": "integer"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "handle|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "peripherals.wrap.2",
+      "context": "peripherals",
+      "method": "wrap",
+      "arguments": [
+        {
+          "name": "position",
+          "type": "table"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "handle|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "peripherals.getDesks",
+      "context": "peripherals",
+      "method": "getDesks",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,DeskHandle>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "peripherals.getTree",
+      "context": "peripherals",
+      "method": "getTree",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "peripherals.getTypes",
+      "context": "peripherals",
+      "method": "getTypes",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,integer>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "peripherals.getNetwork",
+      "context": "peripherals",
+      "method": "getNetwork",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "peripherals.refresh",
+      "context": "peripherals",
+      "method": "refresh",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "channels.ls",
+      "context": "channels",
+      "method": "ls",
+      "arguments": [
+        {
+          "name": "path",
+          "type": "string",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "channels.stat",
+      "context": "channels",
+      "method": "stat",
+      "arguments": [
+        {
+          "name": "pathOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "channels.read",
+      "context": "channels",
+      "method": "read",
+      "arguments": [
+        {
+          "name": "pathOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "channels.setWire",
+      "context": "channels",
+      "method": "setWire",
+      "arguments": [
+        {
+          "name": "pathOrId",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "integer[0..15]"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "drivebywire"
+    },
+    {
+      "id": "channels.pulseWire",
+      "context": "channels",
+      "method": "pulseWire",
+      "arguments": [
+        {
+          "name": "pathOrId",
+          "type": "string"
+        },
+        {
+          "name": "ticks",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "integer[0..15]",
+          "optional": true
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "drivebywire"
+    },
+    {
+      "id": "channels.resetWire",
+      "context": "channels",
+      "method": "resetWire",
+      "arguments": [
+        {
+          "name": "pathOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "drivebywire"
+    },
+    {
+      "id": "channels.override",
+      "context": "channels",
+      "method": "override",
+      "arguments": [
+        {
+          "name": "pathOrId",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "channels.overrideBatch",
+      "context": "channels",
+      "method": "overrideBatch",
+      "arguments": [
+        {
+          "name": "commands",
+          "type": "table[]"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "channels.release",
+      "context": "channels",
+      "method": "release",
+      "arguments": [
+        {
+          "name": "pathOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "channels.releaseAll",
+      "context": "channels",
+      "method": "releaseAll",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "controls.getChannels",
+      "context": "controls",
+      "method": "getChannels",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "controls.getState",
+      "context": "controls",
+      "method": "getState",
+      "arguments": [
+        {
+          "name": "deskId",
+          "type": "string"
+        },
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "channel",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "controls.override",
+      "context": "controls",
+      "method": "override",
+      "arguments": [
+        {
+          "name": "deskId",
+          "type": "string"
+        },
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "channel",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "integer[-15..15]"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "controls.overrideBatch",
+      "context": "controls",
+      "method": "overrideBatch",
+      "arguments": [
+        {
+          "name": "commands",
+          "type": "table[]"
+        },
+        {
+          "name": "onlyUnowned",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "controls.release",
+      "context": "controls",
+      "method": "release",
+      "arguments": [
+        {
+          "name": "deskId",
+          "type": "string"
+        },
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "channel",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "controls.releaseAll",
+      "context": "controls",
+      "method": "releaseAll",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "wires.list",
+      "context": "wires",
+      "method": "list",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,table>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "wires.exists",
+      "context": "wires",
+      "method": "exists",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "wires.get",
+      "context": "wires",
+      "method": "get",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer[0..15]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "wires.set",
+      "context": "wires",
+      "method": "set",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "integer[0..15]"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "drivebywire"
+    },
+    {
+      "id": "wires.pulse",
+      "context": "wires",
+      "method": "pulse",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "ticks",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "name": "value",
+          "type": "integer[0..15]",
+          "optional": true
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "drivebywire"
+    },
+    {
+      "id": "wires.reset",
+      "context": "wires",
+      "method": "reset",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "drivebywire"
+    },
+    {
+      "id": "wires.resetAll",
+      "context": "wires",
+      "method": "resetAll",
+      "arguments": [],
+      "returns": [],
+      "effect": true,
+      "mod": "drivebywire"
+    },
+    {
+      "id": "wires.getInfo",
+      "context": "wires",
+      "method": "getInfo",
+      "arguments": [
+        {
+          "name": "name",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "wires.getBackend",
+      "context": "wires",
+      "method": "getBackend",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "wires.isEnabled",
+      "context": "wires",
+      "method": "isEnabled",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "telemetry.list",
+      "context": "telemetry",
+      "method": "list",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,table>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "telemetry.get",
+      "context": "telemetry",
+      "method": "get",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "telemetry.find",
+      "context": "telemetry",
+      "method": "find",
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,table>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "telemetry.rename",
+      "context": "telemetry",
+      "method": "rename",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        },
+        {
+          "name": "alias",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "telemetry.clearName",
+      "context": "telemetry",
+      "method": "clearName",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "telemetry.getStatus",
+      "context": "telemetry",
+      "method": "getStatus",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "telemetry.getDocks",
+      "context": "telemetry",
+      "method": "getDocks",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,DockHandle>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "telemetry.getDock",
+      "context": "telemetry",
+      "method": "getDock",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "DockHandle|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "telemetry.renameDock",
+      "context": "telemetry",
+      "method": "renameDock",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        },
+        {
+          "name": "alias",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "telemetry.clearDockName",
+      "context": "telemetry",
+      "method": "clearDockName",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "dock_handle.getInfo",
+      "context": "dock_handle",
+      "method": "getInfo",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false,
+      "mod": "simulated"
+    },
+    {
+      "id": "dock_handle.listTelemetry",
+      "context": "dock_handle",
+      "method": "listTelemetry",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,table>"
+        }
+      ],
+      "effect": false,
+      "mod": "simulated"
+    },
+    {
+      "id": "dock_handle.getTelemetry",
+      "context": "dock_handle",
+      "method": "getTelemetry",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table|nil"
+        }
+      ],
+      "effect": false,
+      "mod": "simulated"
+    },
+    {
+      "id": "dock_handle.renameTelemetry",
+      "context": "dock_handle",
+      "method": "renameTelemetry",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        },
+        {
+          "name": "alias",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true,
+      "mod": "simulated"
+    },
+    {
+      "id": "dock_handle.clearTelemetryName",
+      "context": "dock_handle",
+      "method": "clearTelemetryName",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true,
+      "mod": "simulated"
+    },
+    {
+      "id": "dock_handle.getTransferBuffers",
+      "context": "dock_handle",
+      "method": "getTransferBuffers",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false,
+      "mod": "simulated"
+    },
+    {
+      "id": "display.resolve",
+      "context": "display",
+      "method": "resolve",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "desk",
+          "type": "DeskHandle|ControlDesk|nil"
+        },
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "display.getSize",
+      "context": "display",
+      "method": "getSize",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "display.setResolution",
+      "context": "display",
+      "method": "setResolution",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "ppb",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "display.getColor",
+      "context": "display",
+      "method": "getColor",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "display.setColor",
+      "context": "display",
+      "method": "setColor",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "color",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "display.clear",
+      "context": "display",
+      "method": "clear",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [],
+      "effect": true
+    },
+    {
+      "id": "display.getPixel",
+      "context": "display",
+      "method": "getPixel",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "display.setPixel",
+      "context": "display",
+      "method": "setPixel",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "display.setPixelBatch",
+      "context": "display",
+      "method": "setPixelBatch",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "points",
+          "type": "table[]"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "display.setPixels",
+      "context": "display",
+      "method": "setPixels",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "rows",
+          "type": "string[]"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string[]"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "display.setText",
+      "context": "display",
+      "method": "setText",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "display.setNumber",
+      "context": "display",
+      "method": "setNumber",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "zeroPad",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "touchdisplay.resolve",
+      "context": "touchdisplay",
+      "method": "resolve",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "desk",
+          "type": "DeskHandle|ControlDesk|nil"
+        },
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.getSize",
+      "context": "touchdisplay",
+      "method": "getSize",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.setResolution",
+      "context": "touchdisplay",
+      "method": "setResolution",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "ppb",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "touchdisplay.getColor",
+      "context": "touchdisplay",
+      "method": "getColor",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.setColor",
+      "context": "touchdisplay",
+      "method": "setColor",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "color",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "touchdisplay.clear",
+      "context": "touchdisplay",
+      "method": "clear",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [],
+      "effect": true
+    },
+    {
+      "id": "touchdisplay.getPixel",
+      "context": "touchdisplay",
+      "method": "getPixel",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.setPixel",
+      "context": "touchdisplay",
+      "method": "setPixel",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "touchdisplay.setPixelBatch",
+      "context": "touchdisplay",
+      "method": "setPixelBatch",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "points",
+          "type": "table[]"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "touchdisplay.setPixels",
+      "context": "touchdisplay",
+      "method": "setPixels",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "rows",
+          "type": "string[]"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string[]"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "touchdisplay.setText",
+      "context": "touchdisplay",
+      "method": "setText",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "touchdisplay.setNumber",
+      "context": "touchdisplay",
+      "method": "setNumber",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "zeroPad",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "touchdisplay.isTap",
+      "context": "touchdisplay",
+      "method": "isTap",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.isDraw",
+      "context": "touchdisplay",
+      "method": "isDraw",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.isDoubleTap",
+      "context": "touchdisplay",
+      "method": "isDoubleTap",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false,
+      "legacy": true
+    },
+    {
+      "id": "touchdisplay.isHold",
+      "context": "touchdisplay",
+      "method": "isHold",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false,
+      "legacy": true
+    },
+    {
+      "id": "touchdisplay.position",
+      "context": "touchdisplay",
+      "method": "position",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        },
+        {
+          "name": "width",
+          "type": "integer"
+        },
+        {
+          "name": "height",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.drawStart",
+      "context": "touchdisplay",
+      "method": "drawStart",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.drawDelta",
+      "context": "touchdisplay",
+      "method": "drawDelta",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "dx",
+          "type": "integer"
+        },
+        {
+          "name": "dy",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.drawDirection",
+      "context": "touchdisplay",
+      "method": "drawDirection",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "directionU",
+          "type": "number"
+        },
+        {
+          "name": "directionV",
+          "type": "number"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.drawSpeed",
+      "context": "touchdisplay",
+      "method": "drawSpeed",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "number"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.drawSamples",
+      "context": "touchdisplay",
+      "method": "drawSamples",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.drawStroke",
+      "context": "touchdisplay",
+      "method": "drawStroke",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "touchdisplay.drawEnded",
+      "context": "touchdisplay",
+      "method": "drawEnded",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.drawIdentity",
+      "context": "touchdisplay",
+      "method": "drawIdentity",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "gestureId",
+          "type": "any"
+        },
+        {
+          "name": "sequence",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "touchdisplay.normalizedPosition",
+      "context": "touchdisplay",
+      "method": "normalizedPosition",
+      "arguments": [
+        {
+          "name": "event",
+          "type": "table"
+        }
+      ],
+      "returns": [
+        {
+          "name": "u",
+          "type": "number|nil"
+        },
+        {
+          "name": "v",
+          "type": "number|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "radar_control_desk.getRadarSources",
+      "context": "radar_control_desk",
+      "method": "getRadarSources",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false,
+      "mod": "create_radar",
+      "availability": "Create: Radars 0.4.9.4 or a compatible 5.1.1 monitor API"
+    },
+    {
+      "id": "radar_control_desk.setRadarSource",
+      "context": "radar_control_desk",
+      "method": "setRadarSource",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "sourceId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true,
+      "mod": "create_radar",
+      "availability": "Create: Radars 0.4.9.4 or a compatible 5.1.1 monitor API"
+    },
+    {
+      "id": "contraption_control_handle.getInfo",
+      "context": "contraption_control_handle",
+      "method": "getInfo",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control_handle.getState",
+      "context": "contraption_control_handle",
+      "method": "getState",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control_handle.getFilter",
+      "context": "contraption_control_handle",
+      "method": "getFilter",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control_handle.isEnabled",
+      "context": "contraption_control_handle",
+      "method": "isEnabled",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control_handle.setEnabled",
+      "context": "contraption_control_handle",
+      "method": "setEnabled",
+      "arguments": [
+        {
+          "name": "enabled",
+          "type": "boolean"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "contraption_control_handle.toggle",
+      "context": "contraption_control_handle",
+      "method": "toggle",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "contraption_control_handle.getFloors",
+      "context": "contraption_control_handle",
+      "method": "getFloors",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control_handle.getSelectedFloor",
+      "context": "contraption_control_handle",
+      "method": "getSelectedFloor",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "contraption_control_handle.selectFloor",
+      "context": "contraption_control_handle",
+      "method": "selectFloor",
+      "arguments": [
+        {
+          "name": "indexOrName",
+          "type": "integer|string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "dashboard_controller_handle.setThrottle",
+      "context": "dashboard_controller_handle",
+      "method": "setThrottle",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "number[-1..1]"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "number"
+        }
+      ],
+      "effect": true,
+      "mod": "create_train_functionality"
+    },
+    {
+      "id": "dashboard_controller_handle.setSteer",
+      "context": "dashboard_controller_handle",
+      "method": "setSteer",
+      "arguments": [
+        {
+          "name": "value",
+          "type": "number[-1..1]"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "number"
+        }
+      ],
+      "effect": true,
+      "mod": "create_train_functionality"
+    },
+    {
+      "id": "dashboard_controller_handle.setBrake",
+      "context": "dashboard_controller_handle",
+      "method": "setBrake",
+      "arguments": [
+        {
+          "name": "active",
+          "type": "boolean"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true,
+      "mod": "create_train_functionality"
+    },
+    {
+      "id": "dashboard_controller_handle.setStation",
+      "context": "dashboard_controller_handle",
+      "method": "setStation",
+      "arguments": [
+        {
+          "name": "active",
+          "type": "boolean"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true,
+      "mod": "create_train_functionality"
+    },
+    {
+      "id": "dashboard_controller_handle.getState",
+      "context": "dashboard_controller_handle",
+      "method": "getState",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false,
+      "mod": "create_train_functionality"
+    },
+    {
+      "id": "dashboard_controller_handle.getInfo",
+      "context": "dashboard_controller_handle",
+      "method": "getInfo",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false,
+      "mod": "create_train_functionality"
+    },
+    {
+      "id": "mobile_redstone_relay.getOutput",
+      "context": "mobile_redstone_relay",
+      "method": "getOutput",
+      "arguments": [
+        {
+          "name": "side",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_redstone_relay.getInput",
+      "context": "mobile_redstone_relay",
+      "method": "getInput",
+      "arguments": [
+        {
+          "name": "side",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_redstone_relay.getAnalogOutput",
+      "context": "mobile_redstone_relay",
+      "method": "getAnalogOutput",
+      "arguments": [
+        {
+          "name": "side",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_redstone_relay.getAnalogInput",
+      "context": "mobile_redstone_relay",
+      "method": "getAnalogInput",
+      "arguments": [
+        {
+          "name": "side",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_redstone_relay.getBundledOutput",
+      "context": "mobile_redstone_relay",
+      "method": "getBundledOutput",
+      "arguments": [
+        {
+          "name": "side",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_redstone_relay.getBundledInput",
+      "context": "mobile_redstone_relay",
+      "method": "getBundledInput",
+      "arguments": [
+        {
+          "name": "side",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_redstone_relay.testBundledInput",
+      "context": "mobile_redstone_relay",
+      "method": "testBundledInput",
+      "arguments": [
+        {
+          "name": "side",
+          "type": "string"
+        },
+        {
+          "name": "mask",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "mobile_redstone_relay.setOutput",
+      "context": "mobile_redstone_relay",
+      "method": "setOutput",
+      "arguments": [
+        {
+          "name": "side",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "boolean"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "availability": "This operation reports that it is unavailable on a moving contraption"
+    },
+    {
+      "id": "mobile_redstone_relay.setAnalogOutput",
+      "context": "mobile_redstone_relay",
+      "method": "setAnalogOutput",
+      "arguments": [
+        {
+          "name": "side",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "availability": "This operation reports that it is unavailable on a moving contraption"
+    },
+    {
+      "id": "mobile_redstone_relay.setBundledOutput",
+      "context": "mobile_redstone_relay",
+      "method": "setBundledOutput",
+      "arguments": [
+        {
+          "name": "side",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "availability": "This operation reports that it is unavailable on a moving contraption"
+    },
+    {
+      "id": "mobile_peripherals.find",
+      "context": "mobile_peripherals",
+      "method": "find",
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "handle|table<string,handle>|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_peripherals.findAll",
+      "context": "mobile_peripherals",
+      "method": "findAll",
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,handle>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_peripherals.getTypes",
+      "context": "mobile_peripherals",
+      "method": "getTypes",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,integer>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_peripherals.getNetwork",
+      "context": "mobile_peripherals",
+      "method": "getNetwork",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_peripherals.refresh",
+      "context": "mobile_peripherals",
+      "method": "refresh",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "mobile_telemetry.list",
+      "context": "mobile_telemetry",
+      "method": "list",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,table>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_telemetry.get",
+      "context": "mobile_telemetry",
+      "method": "get",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_telemetry.find",
+      "context": "mobile_telemetry",
+      "method": "find",
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<string,table>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_telemetry.rename",
+      "context": "mobile_telemetry",
+      "method": "rename",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        },
+        {
+          "name": "alias",
+          "type": "string"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "availability": "This operation reports that it is unavailable on a moving contraption"
+    },
+    {
+      "id": "mobile_telemetry.clearName",
+      "context": "mobile_telemetry",
+      "method": "clearName",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "availability": "This operation reports that it is unavailable on a moving contraption"
+    },
+    {
+      "id": "mobile_telemetry.getStatus",
+      "context": "mobile_telemetry",
+      "method": "getStatus",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_telemetry.getDocks",
+      "context": "mobile_telemetry",
+      "method": "getDocks",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_telemetry.getDock",
+      "context": "mobile_telemetry",
+      "method": "getDock",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "mobile_telemetry.renameDock",
+      "context": "mobile_telemetry",
+      "method": "renameDock",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        },
+        {
+          "name": "alias",
+          "type": "string"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "availability": "This operation reports that it is unavailable on a moving contraption"
+    },
+    {
+      "id": "mobile_telemetry.clearDockName",
+      "context": "mobile_telemetry",
+      "method": "clearDockName",
+      "arguments": [
+        {
+          "name": "nameOrId",
+          "type": "string"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "availability": "This operation reports that it is unavailable on a moving contraption"
+    },
+    {
+      "id": "external_desk_handle.getInfo",
+      "context": "external_desk_handle",
+      "method": "getInfo",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.getSocketCount",
+      "context": "external_desk_handle",
+      "method": "getSocketCount",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.getSockets",
+      "context": "external_desk_handle",
+      "method": "getSockets",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.getModules",
+      "context": "external_desk_handle",
+      "method": "getModules",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.getModule",
+      "context": "external_desk_handle",
+      "method": "getModule",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table|nil"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.getInput",
+      "context": "external_desk_handle",
+      "method": "getInput",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer|table<string,integer>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.getInputs",
+      "context": "external_desk_handle",
+      "method": "getInputs",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table<integer,integer|table<string,integer>>"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.getDisplays",
+      "context": "external_desk_handle",
+      "method": "getDisplays",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.getDisplay",
+      "context": "external_desk_handle",
+      "method": "getDisplay",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.setDisplayText",
+      "context": "external_desk_handle",
+      "method": "setDisplayText",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.setDisplayNumber",
+      "context": "external_desk_handle",
+      "method": "setDisplayNumber",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "value",
+          "type": "number"
+        },
+        {
+          "name": "zeroPad",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.clearDisplay",
+      "context": "external_desk_handle",
+      "method": "clearDisplay",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.clearDisplays",
+      "context": "external_desk_handle",
+      "method": "clearDisplays",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.getDisplaySize",
+      "context": "external_desk_handle",
+      "method": "getDisplaySize",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.setDisplayResolution",
+      "context": "external_desk_handle",
+      "method": "setDisplayResolution",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "ppb",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.getDisplayPixel",
+      "context": "external_desk_handle",
+      "method": "getDisplayPixel",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.setDisplayPixel",
+      "context": "external_desk_handle",
+      "method": "setDisplayPixel",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.setDisplayPixelBatch",
+      "context": "external_desk_handle",
+      "method": "setDisplayPixelBatch",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "points",
+          "type": "table[]"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "optional": true
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.setDisplayPixels",
+      "context": "external_desk_handle",
+      "method": "setDisplayPixels",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "rows",
+          "type": "string[]"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "string[]"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.clearDisplayPixels",
+      "context": "external_desk_handle",
+      "method": "clearDisplayPixels",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.getDisplayColor",
+      "context": "external_desk_handle",
+      "method": "getDisplayColor",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.setDisplayColor",
+      "context": "external_desk_handle",
+      "method": "setDisplayColor",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "color",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.getDisplayBinding",
+      "context": "external_desk_handle",
+      "method": "getDisplayBinding",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "external_desk_handle.setDisplayTouchScript",
+      "context": "external_desk_handle",
+      "method": "setDisplayTouchScript",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "path",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.setControlScript",
+      "context": "external_desk_handle",
+      "method": "setControlScript",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "path",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.clearDisplayBinding",
+      "context": "external_desk_handle",
+      "method": "clearDisplayBinding",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true
+    },
+    {
+      "id": "external_desk_handle.write",
+      "context": "external_desk_handle",
+      "method": "write",
+      "arguments": [
+        {
+          "name": "text",
+          "type": "string"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.scroll",
+      "context": "external_desk_handle",
+      "method": "scroll",
+      "arguments": [
+        {
+          "name": "lines",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.getCursorPos",
+      "context": "external_desk_handle",
+      "method": "getCursorPos",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.setCursorPos",
+      "context": "external_desk_handle",
+      "method": "setCursorPos",
+      "arguments": [
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.getCursorBlink",
+      "context": "external_desk_handle",
+      "method": "getCursorBlink",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.setCursorBlink",
+      "context": "external_desk_handle",
+      "method": "setCursorBlink",
+      "arguments": [
+        {
+          "name": "blink",
+          "type": "boolean"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.getSize",
+      "context": "external_desk_handle",
+      "method": "getSize",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "width",
+          "type": "integer"
+        },
+        {
+          "name": "height",
+          "type": "integer"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.clear",
+      "context": "external_desk_handle",
+      "method": "clear",
+      "arguments": [],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.clearLine",
+      "context": "external_desk_handle",
+      "method": "clearLine",
+      "arguments": [],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.getTextColour",
+      "context": "external_desk_handle",
+      "method": "getTextColour",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.setTextColour",
+      "context": "external_desk_handle",
+      "method": "setTextColour",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.getBackgroundColour",
+      "context": "external_desk_handle",
+      "method": "getBackgroundColour",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.setBackgroundColour",
+      "context": "external_desk_handle",
+      "method": "setBackgroundColour",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.isColour",
+      "context": "external_desk_handle",
+      "method": "isColour",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.blit",
+      "context": "external_desk_handle",
+      "method": "blit",
+      "arguments": [
+        {
+          "name": "text",
+          "type": "string"
+        },
+        {
+          "name": "textColours",
+          "type": "string"
+        },
+        {
+          "name": "backgroundColours",
+          "type": "string"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.setPaletteColour",
+      "context": "external_desk_handle",
+      "method": "setPaletteColour",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        },
+        {
+          "name": "red",
+          "type": "number"
+        },
+        {
+          "name": "green",
+          "type": "number"
+        },
+        {
+          "name": "blue",
+          "type": "number"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.setPaletteColour.2",
+      "context": "external_desk_handle",
+      "method": "setPaletteColour",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        },
+        {
+          "name": "rgb",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.getPaletteColour",
+      "context": "external_desk_handle",
+      "method": "getPaletteColour",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "red",
+          "type": "number"
+        },
+        {
+          "name": "green",
+          "type": "number"
+        },
+        {
+          "name": "blue",
+          "type": "number"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.getTextColor",
+      "context": "external_desk_handle",
+      "method": "getTextColor",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.setTextColor",
+      "context": "external_desk_handle",
+      "method": "setTextColor",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.getBackgroundColor",
+      "context": "external_desk_handle",
+      "method": "getBackgroundColor",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "integer"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.setBackgroundColor",
+      "context": "external_desk_handle",
+      "method": "setBackgroundColor",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.isColor",
+      "context": "external_desk_handle",
+      "method": "isColor",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "boolean"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.setPaletteColor",
+      "context": "external_desk_handle",
+      "method": "setPaletteColor",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        },
+        {
+          "name": "red",
+          "type": "number"
+        },
+        {
+          "name": "green",
+          "type": "number"
+        },
+        {
+          "name": "blue",
+          "type": "number"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.setPaletteColor.2",
+      "context": "external_desk_handle",
+      "method": "setPaletteColor",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        },
+        {
+          "name": "rgb",
+          "type": "integer"
+        }
+      ],
+      "returns": [],
+      "effect": true,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.getPaletteColor",
+      "context": "external_desk_handle",
+      "method": "getPaletteColor",
+      "arguments": [
+        {
+          "name": "colour",
+          "type": "integer"
+        }
+      ],
+      "returns": [
+        {
+          "name": "red",
+          "type": "number"
+        },
+        {
+          "name": "green",
+          "type": "number"
+        },
+        {
+          "name": "blue",
+          "type": "number"
+        }
+      ],
+      "effect": false,
+      "mod": "ccterminals"
+    },
+    {
+      "id": "external_desk_handle.getRadarSources",
+      "context": "external_desk_handle",
+      "method": "getRadarSources",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table[]"
+        }
+      ],
+      "effect": false,
+      "mod": "create_radar",
+      "availability": "Create: Radars 0.4.9.4 or a compatible 5.1.1 monitor API"
+    },
+    {
+      "id": "external_desk_handle.setRadarSource",
+      "context": "external_desk_handle",
+      "method": "setRadarSource",
+      "arguments": [
+        {
+          "name": "socket",
+          "type": "string|integer"
+        },
+        {
+          "name": "sourceId",
+          "type": "string"
+        }
+      ],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": true,
+      "mod": "create_radar",
+      "availability": "Create: Radars 0.4.9.4 or a compatible 5.1.1 monitor API"
+    },
+    {
+      "id": "peripheral_handle.getPeripheralInfo",
+      "context": "peripheral_handle",
+      "method": "getPeripheralInfo",
+      "arguments": [],
+      "returns": [
+        {
+          "name": "result",
+          "type": "table"
+        }
+      ],
+      "effect": false
+    },
+    {
+      "id": "discovery.findControlDesk",
+      "context": "discovery",
+      "method": "find",
+      "arguments": [
+        {
+          "name": "type",
+          "type": "string",
+          "default": "ControlDesk"
+        }
+      ],
+      "returns": [
+        {
+          "name": "desk",
+          "type": "ControlDesk|nil"
+        }
+      ],
+      "effect": false
+    }
+  ],
+  "events": [
+    {
+      "id": "cc_aeroworks_desk_input",
+      "returns": [
+        {
+          "name": "address",
+          "type": "string"
+        },
+        {
+          "name": "socket",
+          "type": "integer"
+        },
+        {
+          "name": "moduleId",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "integer|nil"
+        },
+        {
+          "name": "channel",
+          "type": "string"
+        },
+        {
+          "name": "socketName",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_desk_touch",
+      "returns": [
+        {
+          "name": "address",
+          "type": "string"
+        },
+        {
+          "name": "socket",
+          "type": "integer"
+        },
+        {
+          "name": "socketName",
+          "type": "string"
+        },
+        {
+          "name": "moduleId",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        },
+        {
+          "name": "width",
+          "type": "integer"
+        },
+        {
+          "name": "height",
+          "type": "integer"
+        },
+        {
+          "name": "u",
+          "type": "number"
+        },
+        {
+          "name": "v",
+          "type": "number"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_desk_display_input",
+      "returns": [
+        {
+          "name": "address",
+          "type": "string"
+        },
+        {
+          "name": "socket",
+          "type": "integer"
+        },
+        {
+          "name": "socketName",
+          "type": "string"
+        },
+        {
+          "name": "moduleId",
+          "type": "string"
+        },
+        {
+          "name": "action",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        },
+        {
+          "name": "width",
+          "type": "integer"
+        },
+        {
+          "name": "height",
+          "type": "integer"
+        },
+        {
+          "name": "handlerPath",
+          "type": "string"
+        },
+        {
+          "name": "u",
+          "type": "number"
+        },
+        {
+          "name": "v",
+          "type": "number"
+        },
+        {
+          "name": "gestureId",
+          "type": "integer"
+        },
+        {
+          "name": "sequence",
+          "type": "integer"
+        },
+        {
+          "name": "startX",
+          "type": "integer"
+        },
+        {
+          "name": "startY",
+          "type": "integer"
+        },
+        {
+          "name": "deltaX",
+          "type": "integer"
+        },
+        {
+          "name": "deltaY",
+          "type": "integer"
+        },
+        {
+          "name": "isEnd",
+          "type": "boolean"
+        },
+        {
+          "name": "directionU",
+          "type": "number"
+        },
+        {
+          "name": "directionV",
+          "type": "number"
+        },
+        {
+          "name": "speed",
+          "type": "number"
+        },
+        {
+          "name": "samples",
+          "type": "table[]"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_console_input",
+      "returns": [
+        {
+          "name": "deskId",
+          "type": "string"
+        },
+        {
+          "name": "deskIndex",
+          "type": "integer"
+        },
+        {
+          "name": "socket",
+          "type": "integer"
+        },
+        {
+          "name": "socketName",
+          "type": "string"
+        },
+        {
+          "name": "moduleId",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "integer|nil"
+        },
+        {
+          "name": "channel",
+          "type": "string"
+        },
+        {
+          "name": "handlerPath",
+          "type": "string"
+        },
+        {
+          "name": "previousValue",
+          "type": "integer|nil"
+        },
+        {
+          "name": "eventId",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_console_touch",
+      "returns": [
+        {
+          "name": "deskId",
+          "type": "string"
+        },
+        {
+          "name": "deskIndex",
+          "type": "integer"
+        },
+        {
+          "name": "socket",
+          "type": "integer"
+        },
+        {
+          "name": "socketName",
+          "type": "string"
+        },
+        {
+          "name": "moduleId",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        },
+        {
+          "name": "width",
+          "type": "integer"
+        },
+        {
+          "name": "height",
+          "type": "integer"
+        },
+        {
+          "name": "u",
+          "type": "number"
+        },
+        {
+          "name": "v",
+          "type": "number"
+        },
+        {
+          "name": "blockX",
+          "type": "integer"
+        },
+        {
+          "name": "blockY",
+          "type": "integer"
+        },
+        {
+          "name": "blockZ",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_console_display_input",
+      "returns": [
+        {
+          "name": "deskId",
+          "type": "string"
+        },
+        {
+          "name": "deskIndex",
+          "type": "integer"
+        },
+        {
+          "name": "socket",
+          "type": "integer"
+        },
+        {
+          "name": "socketName",
+          "type": "string"
+        },
+        {
+          "name": "moduleId",
+          "type": "string"
+        },
+        {
+          "name": "action",
+          "type": "string"
+        },
+        {
+          "name": "x",
+          "type": "integer"
+        },
+        {
+          "name": "y",
+          "type": "integer"
+        },
+        {
+          "name": "width",
+          "type": "integer"
+        },
+        {
+          "name": "height",
+          "type": "integer"
+        },
+        {
+          "name": "handlerPath",
+          "type": "string"
+        },
+        {
+          "name": "u",
+          "type": "number"
+        },
+        {
+          "name": "v",
+          "type": "number"
+        },
+        {
+          "name": "blockX",
+          "type": "integer"
+        },
+        {
+          "name": "blockY",
+          "type": "integer"
+        },
+        {
+          "name": "blockZ",
+          "type": "integer"
+        },
+        {
+          "name": "gestureId",
+          "type": "integer"
+        },
+        {
+          "name": "sequence",
+          "type": "integer"
+        },
+        {
+          "name": "startX",
+          "type": "integer"
+        },
+        {
+          "name": "startY",
+          "type": "integer"
+        },
+        {
+          "name": "deltaX",
+          "type": "integer"
+        },
+        {
+          "name": "deltaY",
+          "type": "integer"
+        },
+        {
+          "name": "isEnd",
+          "type": "boolean"
+        },
+        {
+          "name": "directionU",
+          "type": "number"
+        },
+        {
+          "name": "directionV",
+          "type": "number"
+        },
+        {
+          "name": "speed",
+          "type": "number"
+        },
+        {
+          "name": "samples",
+          "type": "table[]"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_console_changed",
+      "returns": [
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "members",
+          "type": "integer"
+        },
+        {
+          "name": "revision",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_control_override",
+      "returns": [
+        {
+          "name": "action",
+          "type": "string"
+        },
+        {
+          "name": "deskId",
+          "type": "string"
+        },
+        {
+          "name": "deskIndex",
+          "type": "integer"
+        },
+        {
+          "name": "socket",
+          "type": "integer"
+        },
+        {
+          "name": "socketName",
+          "type": "string"
+        },
+        {
+          "name": "channel",
+          "type": "string"
+        },
+        {
+          "name": "value",
+          "type": "integer"
+        },
+        {
+          "name": "mode",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_control_release",
+      "returns": [
+        {
+          "name": "deskId",
+          "type": "string"
+        },
+        {
+          "name": "socket",
+          "type": "integer"
+        },
+        {
+          "name": "socketName",
+          "type": "string"
+        },
+        {
+          "name": "channel",
+          "type": "string"
+        },
+        {
+          "name": "reason",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_peripheral_attached",
+      "returns": [
+        {
+          "name": "address",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_peripheral_detached",
+      "returns": [
+        {
+          "name": "address",
+          "type": "string"
+        },
+        {
+          "name": "type",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_contraption_control",
+      "returns": [
+        {
+          "name": "address",
+          "type": "string"
+        },
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "mode",
+          "type": "string"
+        },
+        {
+          "name": "enabled",
+          "type": "boolean"
+        },
+        {
+          "name": "cause",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_telemetry_added",
+      "returns": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "revision",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_telemetry_changed",
+      "returns": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "revision",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_telemetry_removed",
+      "returns": [
+        {
+          "name": "id",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_dock_changed",
+      "returns": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "locked",
+          "type": "boolean"
+        },
+        {
+          "name": "remoteSubLevelId",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "cc_aeroworks_remote_telemetry_changed",
+      "returns": [
+        {
+          "name": "dockId",
+          "type": "string"
+        },
+        {
+          "name": "sourceId",
+          "type": "string"
+        },
+        {
+          "name": "action",
+          "type": "string"
+        },
+        {
+          "name": "revision",
+          "type": "integer"
+        }
+      ]
+    }
+  ],
+  "displayHandlers": [
+    "onTap",
+    "onDraw",
+    "onPointer",
+    "onDoubleTap",
+    "onHold"
+  ]
+}

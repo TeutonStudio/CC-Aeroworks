@@ -153,9 +153,11 @@ object ControlOverrideManager {
     }
 
     @Synchronized
+    @JvmOverloads
     fun overrideBatch(
         owner: ConsoleComputer,
-        commands: List<ControlOverrideCommand>
+        commands: List<ControlOverrideCommand>,
+        onlyUnowned: Boolean = false
     ): Int {
         if (commands.isEmpty()) return 0
         val (level, snapshot) = activeNetwork(owner)
@@ -168,46 +170,62 @@ object ControlOverrideManager {
         val levelStates = states.getOrPut(level) { linkedMapOf() }
         resolved.forEach { command ->
             val existing = levelStates[command.key]
+            if (existing != null && onlyUnowned) {
+                throw LuaException("Channel ${describe(command.key)} already has an override")
+            }
             if (existing != null && existing.ownerDeskId != owner.deskId) {
                 throw LuaException("Channel ${describe(command.key)} is already controlled by another ComputerControlDesk")
             }
         }
 
         var changed = 0
+        val acquired = mutableListOf<ControlOverrideKey>()
         val tick = level.gameTime
-        resolved.forEach { command ->
-            val existing = levelStates[command.key]
-            val action = if (existing == null) "engaged" else "updated"
-            val state = if (existing == null) {
-                ControlOverrideState(
-                    command.key,
-                    owner.deskId,
-                    command.value,
-                    ControlOverrideMode.HARD,
-                    tick,
-                    tick
-                ).also { levelStates[command.key] = it }
-            } else {
-                existing
-            }
+        try {
+            resolved.forEach { command ->
+                val existing = levelStates[command.key]
+                val action = if (existing == null) "engaged" else "updated"
+                val state = if (existing == null) {
+                    ControlOverrideState(
+                        command.key,
+                        owner.deskId,
+                        command.value,
+                        ControlOverrideMode.HARD,
+                        tick,
+                        tick
+                    ).also {
+                        levelStates[command.key] = it
+                        if (onlyUnowned) acquired.add(command.key)
+                    }
+                } else {
+                    existing
+                }
 
-            val valueChanged = state.commandedValue != command.value
-            if (valueChanged) {
-                state.commandedValue = command.value
-                state.updatedTick = tick
-            }
-            val module = command.member.desk.module(command.socket)
-                ?: throw LuaException("Socket ${command.socket} became empty during override")
-            val effectiveChanged = module.value(command.channel) != command.value
-            if (effectiveChanged) {
-                ControlWriteContext.computerOverride {
-                    command.member.desk.setChannelFromController(command.socket, command.channel, command.value)
+                val valueChanged = state.commandedValue != command.value
+                if (valueChanged) {
+                    state.commandedValue = command.value
+                    state.updatedTick = tick
+                }
+                val module = command.member.desk.module(command.socket)
+                    ?: throw LuaException("Socket ${command.socket} became empty during override")
+                val effectiveChanged = module.value(command.channel) != command.value
+                if (effectiveChanged) {
+                    ControlWriteContext.computerOverride {
+                        command.member.desk.setChannelFromController(command.socket, command.channel, command.value)
+                    }
+                }
+                if (existing == null || valueChanged || effectiveChanged) {
+                    changed++
+                    queueOverrideEvent(owner, action, command, state)
                 }
             }
-            if (existing == null || valueChanged || effectiveChanged) {
-                changed++
-                queueOverrideEvent(owner, action, command, state)
+        } catch (failure: Exception) {
+            acquired.forEach { key ->
+                levelStates.remove(key)
+                queueReleaseEvent(owner, key, "acquisition_failed")
             }
+            if (levelStates.isEmpty()) states.remove(level)
+            throw failure
         }
         if (levelStates.isEmpty()) states.remove(level)
         return changed

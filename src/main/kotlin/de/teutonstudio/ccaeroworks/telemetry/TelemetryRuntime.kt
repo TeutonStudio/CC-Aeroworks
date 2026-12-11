@@ -117,6 +117,7 @@ internal object TelemetryRuntime {
 
     @Synchronized
     fun describeSources(target: BlockEntity): Map<String, Any> {
+        refreshKineticSources(target)
         val level = target.level as? ServerLevel ?: return emptyMap()
         val endpoint = endpoint(target) ?: return emptyMap()
         val staleAfter = CCServerConfig.telemetryStaleAfterTicksValue().toLong()
@@ -133,6 +134,7 @@ internal object TelemetryRuntime {
 
     @Synchronized
     fun describeSource(target: BlockEntity, idOrName: String): Map<String, Any>? {
+        refreshKineticSources(target)
         val level = target.level as? ServerLevel ?: return null
         val endpoint = endpoint(target) ?: return null
         val source = resolveSource(target, endpoint, idOrName) ?: return null
@@ -143,6 +145,22 @@ internal object TelemetryRuntime {
             gameTime = level.gameTime,
             staleAfterTicks = CCServerConfig.telemetryStaleAfterTicksValue().toLong()
         )
+    }
+
+    /** Native kinetic sources otherwise refresh only every 100 ticks. Read a live, still bound link on demand. */
+    private fun refreshKineticSources(target: BlockEntity) {
+        val level = target.level as? ServerLevel ?: return
+        val endpoint = endpoint(target) ?: return
+        endpoint.sources.values.filter { it.sourceType == "create:kinetic_speed" }.toList().forEach { source ->
+            if (!level.isLoaded(source.linkPos) || !level.isLoaded(source.sourcePos)) return@forEach
+            val link = level.getBlockEntity(source.linkPos) as? com.simibubi.create.content.redstone.displayLink.DisplayLinkBlockEntity ?: return@forEach
+            if (link.targetPosition != target.blockPos || link.sourcePosition != source.sourcePos) return@forEach
+            val active = link.activeSource ?: return@forEach
+            val key = com.simibubi.create.api.registry.CreateBuiltInRegistries.DISPLAY_SOURCE.getKey(active)
+            if (key?.toString() != "create:kinetic_speed") return@forEach
+            if (level.getBlockEntity(source.sourcePos) !is com.simibubi.create.content.kinetics.base.KineticBlockEntity) return@forEach
+            accept(target, DisplayLinkContext(level, link), source.displayText.map { net.minecraft.network.chat.Component.literal(it) })
+        }
     }
 
     @Synchronized

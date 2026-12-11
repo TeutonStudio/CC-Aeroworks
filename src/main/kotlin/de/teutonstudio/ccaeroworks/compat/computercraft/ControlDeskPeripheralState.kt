@@ -152,6 +152,7 @@ object ControlDeskPeripheralState {
             if (!peripheral.computers.hasComputers() || peripheral.validDesk() == null) {
                 return@removeIf true
             }
+            peripheral.refreshTerminal()
             val current = peripheral.snapshotInputs()
             val previous = peripheral.lastInputs
             peripheral.lastInputs = current

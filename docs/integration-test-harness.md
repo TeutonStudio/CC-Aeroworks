@@ -37,6 +37,22 @@ py tools/run-integration-profile.py BASE-SERVER `
 
 ## Ergebnis
 
+### Cockpit-Kompatibilitätsprüfung
+
+`tools/run-cockpit-compat-audit.py` erstellt separate Modkopien, ein Manifest mit SHA-256-Pins und eine frische Testwelt unter `build/cockpit-audit/<profil>/`. Die veröffentlichten TeutonLib-JARs können so getestet werden, ohne `libs/`, die Entwicklungswelt oder den Modpack-Quellordner zu verändern. Gradle unterstützt dafür das optionale Property `mod_dependency_manifest`; ohne dieses Property gilt weiterhin `libs/dependencies.json`.
+
+```bash
+python3 tools/run-cockpit-compat-audit.py --profile legacy-163 \
+  --teutonlib ../TeutonLib/build/libs/teutonlib-1.6.4.jar
+python3 tools/run-cockpit-compat-audit.py --profile radars-503 \
+  --teutonlib ../TeutonLib/build/libs/teutonlib-1.6.4.jar \
+  --radar-jar /pfad/create_radar-5.0.3-1.21.1.jar
+```
+
+Das zuschaltbare Source-Set `cockpitTest` gehört nicht zur Release-JAR. Es prüft vier Displayvarianten, `setDisplayNumber(42)`, NBT-Wiederherstellung und die native Radar-Klassifizierung beziehungsweise das Ausbleiben alter Radar-Mixins. Server binden nur auf Loopback und werden regulär gestoppt. `--no-radar` prüft die optionale Abwesenheit. `--pack-mods` kopiert weitere Modpack-JARs; die im Ergebnis aufgelisteten Basisabhängigkeiten ersetzen ihre Packvarianten, während die optionalen Packversionen erhalten bleiben.
+
+`--client --world-metadata <testwelt>/level.dat` kopiert ausschließlich Generierungsmetadaten in eine neue Welt und speichert einen Screenshot der vier Anzeigen. `--flywheel-off` prüft den bestätigten Backendwert `flywheel:off`. Der Client beendet sich nach der Aufnahme. `PASS` bestätigt hier den Lauf und die programmatischen Prüfungen; die Screenshot-Sichtprüfung wird im Ergebnisbericht gesondert festgehalten. Neue Profile benötigen neue Namen, damit frühere Belege erhalten bleiben.
+
 Standardpfad:
 
 ```text

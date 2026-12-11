@@ -52,6 +52,7 @@
     "client.InputSourceMixin",
     "client.ModuleScreenAccessor",
     "client.ModuleScreenInvoker",
+    "client.ModelManagerConsoleResourcesMixin",
     "client.ModuleScreenCombinedInputMixin",
     "client.ModuleScreenDisplayBindingMixin",
     "client.ModuleScreenSwitchMixin",

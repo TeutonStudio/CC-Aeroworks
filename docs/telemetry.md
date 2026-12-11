@@ -26,6 +26,7 @@ CC-Aeroworks parst keine bereits formatierten Texte wie `50%` oder `8 B` zurück
 
 | Display-Source | `kind` | Strukturierte Daten |
 |---|---|---|
+| `create:kinetic_speed` | `kinetic_speed` | endliche vorzeichenbehaftete `rpm`, direkt aus dem nativen `KineticBlockEntity` |
 | `create:fill_level` | `fill_level` | `current`, `minimum`, `maximum`, `fraction`, `percent`, `contentType` |
 | `create:count_items` | `item_count` | `count` |
 | `create:list_items` | `item_list` | `totalCount`, `entryCount`, `entries`, `truncated` |
@@ -38,7 +39,7 @@ Unbekannte Display-Sources bleiben sichtbar:
 {
   supported = false,
   kind = "unsupported",
-  sourceType = "create:kinetic_speed",
+  sourceType = "example:unknown_source",
   displayText = { "128 RPM" }
 }
 ```
@@ -54,6 +55,8 @@ Für einen Tankfüllstand:
 3. Als Ziel den `ComputerControlDesk` wählen.
 4. Im Display Link die gewünschte Create-Source auswählen.
 5. Im Computer `telemetry.list()` oder `telemetry.get(...)` verwenden.
+
+Für die tatsächliche Rotordrehzahl wird ein Create-Drehzahlmesser (`create:speedometer`) mechanisch an der Rotorwelle verwendet. Dessen Display Link muss `create:kinetic_speed` auf den Computer liefern. `telemetry.list()` und `telemetry.get(...)` lesen bei einem weiterhin geladenen, unverändert gebundenen Link die native Drehzahl frisch aus; Create aktualisiert diesen Quelltext ansonsten nur alle 100 Ticks. Nach Abbau, Quellenwechsel, Retargeting oder Entladen wird keine neue Messung erfunden. `lastSeenTick`, `ageTicks` und `stale` behalten ihre normale Bedeutung; Sicherheitslogik muss zusätzlich ihr eigenes Alterslimit prüfen. Die Quellen-ID bleibt an Display Link und Koordinatenraum gebunden. Formatierter Text wird niemals als RPM geparst.
 
 Für Item- oder Fluidlisten wird ein Smart Observer verwendet. Sein Create-Filter wird von der strukturierten CC-Aeroworks-Auswertung respektiert.
 

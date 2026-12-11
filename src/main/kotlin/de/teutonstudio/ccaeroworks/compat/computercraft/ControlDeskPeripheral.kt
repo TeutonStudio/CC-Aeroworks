@@ -20,10 +20,12 @@ import de.teutonstudio.ccaeroworks.computer.ConsoleComputers
 import de.teutonstudio.ccaeroworks.computer.ConsoleTerminal
 import de.teutonstudio.ccaeroworks.computer.ConsoleTerminals
 import java.lang.ref.WeakReference
+import net.minecraft.server.level.ServerLevel
 import java.nio.ByteBuffer
 
 open class ControlDeskPeripheral(blockEntity: ConsoleBlockEntity) : IPeripheral {
     private val blockEntity = WeakReference(blockEntity)
+    @Volatile private var terminal = WeakReference<ConsoleTerminal>(null)
     internal val computers = AttachedComputerSet()
     internal var lastInputs: Map<Int, DeskInputSnapshot>? = null
 
@@ -33,18 +35,18 @@ open class ControlDeskPeripheral(blockEntity: ConsoleBlockEntity) : IPeripheral 
         "control_desk",
         "cc_aeroworks:control_desk",
         CCAeroworks.PERIPHERAL_TYPE
-    ).apply { if (validDesk()?.let(ConsoleTerminals::resolve) != null) add("terminal") }
+    ).apply { if (terminal.get() != null) add("terminal") }
 
     override fun getTarget(): Any? = validDesk()
 
     override fun attach(computer: IComputerAccess) {
         computers.add(computer)
-        validDesk()?.let(ConsoleTerminals::resolve)?.peripheral()?.attach(computer)
+        terminal.get()?.peripheral()?.attach(computer)
         ControlDeskPeripheralState.activate(this)
     }
 
     override fun detach(computer: IComputerAccess) {
-        validDesk()?.let(ConsoleTerminals::resolve)?.peripheral()?.detach(computer)
+        terminal.get()?.peripheral()?.detach(computer)
         computers.remove(computer)
         if (!computers.hasComputers()) {
             lastInputs = null
@@ -208,15 +210,25 @@ open class ControlDeskPeripheral(blockEntity: ConsoleBlockEntity) : IPeripheral 
         )
     }
 
+    /** ComputerCraft calls peripheral metadata and attach/detach on its Lua worker. */
+    internal fun refreshTerminal() {
+        val desk = blockEntity.get() ?: return
+        val level = desk.level as? ServerLevel ?: return
+        if (!level.server.isSameThread) return
+        terminal = WeakReference(validDesk()?.let(ConsoleTerminals::resolve))
+    }
+
     internal fun terminalInstalled(terminal: ConsoleTerminal) {
+        refreshTerminal()
         computers.forEach { terminal.peripheral().attach(it) }
     }
 
     internal fun terminalRemoved(terminal: ConsoleTerminal) {
+        refreshTerminal()
         computers.forEach { terminal.peripheral().detach(it) }
     }
 
-    private fun terminalMethods() = validDesk()?.let(ConsoleTerminals::resolve)?.termMethods()
+    private fun terminalMethods() = terminal.get()?.termMethods()
         ?: throw LuaException("No CC: Terminals terminal is installed in this control desk network")
 
     @LuaFunction fun write(text: Coerced<String>) = terminalMethods().write(text)
@@ -243,7 +255,12 @@ open class ControlDeskPeripheral(blockEntity: ConsoleBlockEntity) : IPeripheral 
     fun getPaletteColour(colour: Int): Array<Any> = terminalMethods().getPaletteColour(colour)
 
     internal fun validDesk(): ConsoleBlockEntity? = blockEntity.get()?.takeIf {
-        !it.isRemoved && it.level != null && it.level?.isLoaded(it.blockPos) == true
+        if (it.isRemoved) false
+        else when (val level = it.level) {
+            null -> false
+            is ServerLevel -> !level.server.isSameThread || level.isLoaded(it.blockPos)
+            else -> level.isLoaded(it.blockPos)
+        }
     }
 
     internal fun snapshotInputs(): Map<Int, DeskInputSnapshot> =

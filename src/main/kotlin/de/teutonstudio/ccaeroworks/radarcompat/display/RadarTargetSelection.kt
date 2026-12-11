@@ -47,6 +47,10 @@ object RadarTargetSelection {
         val facing = RadarDisplayOrientation.effectiveFacing(desk, input.touch.socket)
         val displayType = RadarDeskAccess.radarDisplayType(desk, input.touch.socket) ?: return
         val nativeTouch = nativeRadarTouch(displayType, input.touch.u, input.touch.v) ?: return
+        if (snapshot.nativeMonitorState != null) {
+            selectModernContact(level, desk, source, snapshot, facing, nativeTouch.u, nativeTouch.v, input.actor)
+            return
+        }
         val projection = resolveProjection(level, desk, snapshot)
         val trackId = findDisplayedTrack(
             snapshot,
@@ -75,6 +79,51 @@ object RadarTargetSelection {
                     cause
                 )
             }
+        }
+    }
+
+    private fun selectModernContact(
+        level: ServerLevel, desk: ConsoleBlockEntity, source: RadarSourceKey, snapshot: RadarDisplaySnapshot,
+        facing: Direction, u: Double, v: Double, actor: net.minecraft.server.level.ServerPlayer?
+    ) {
+        val bridge = de.teutonstudio.ccaeroworks.radarcompat.createradar.ModernRadarBridge
+        runCatching {
+            val native = bridge.newMonitor(level, desk.blockPos)
+            val facingProperty = native.blockState.properties.first { it.name == "facing" }
+            @Suppress("UNCHECKED_CAST")
+            native.blockState = native.blockState.setValue(facingProperty as net.minecraft.world.level.block.state.properties.Property<Direction>, facing)
+            bridge.hydrate(native, checkNotNull(snapshot.nativeMonitorState))
+            val projection = checkNotNull(bridge.static("block.monitor.MonitorProjection", "create", native))
+            val contacts = bridge.call(native, "getMonitorContacts") as List<*>
+            val contact = contacts.filterNotNull().filter { bridge.call(it, "selectable") == true }
+                .mapNotNull { contact ->
+                    val point = bridge.call(projection, "project", bridge.call(contact, "position")) ?: return@mapNotNull null
+                    val du = (bridge.call(point, "xOffset") as Number).toDouble() - (u - 0.5)
+                    val dv = (bridge.call(point, "zOffset") as Number).toDouble() - (v - 0.5)
+                    val distance = du * du + dv * dv
+                    if (distance <= CONTACT_TOUCH_RADIUS * CONTACT_TOUCH_RADIUS) contact to distance else null
+                }.minByOrNull { it.second }?.first ?: return
+            val id = bridge.call(contact, "id") as String
+            val networkData = invokeStatic(NETWORK_DATA_CLASS, "get", level) ?: return
+            val ingress = level.getBlockEntity(source.ingressPos) as? ConsoleBlockEntity ?: return
+            val local = invokePublic(networkData, "getFiltererForEndpoint", level.dimension(), source.ingressPos) as? BlockPos
+            val route = selectRadarControllerRoute(local, local != null, RadarNetworkControllerLookup.controllersFor(ingress, networkData))
+            val controller = route.filtererPos?.takeUnless { route.ambiguous } ?: return
+            val current = bridge.static("api.network.RadarNetworkApi", "getContacts", level, controller) as Collection<*>
+            val target = current.filterNotNull().firstOrNull { bridge.call(it, "getId") == id }
+            if (target != null) {
+                val track = bridge.static("block.radar.track.RadarContactTrackAdapter", "toTrack", target, level.gameTime) ?: return
+                val filterer = level.getBlockEntity(controller) ?: return
+                bridge.call(filterer, "receiveSelectedTargetFromMonitor", track, emptyList<Any>())
+            } else if (actor != null) {
+                val sourceType = bridge.call(contact, "sourceType") as String
+                val handler = bridge.static("api.monitor.MonitorContactSelectionRegistry", "get", sourceType) as java.util.Optional<*>
+                handler.orElse(null)?.let { bridge.call(it, "onSelect", actor, source.ingressPos, contact) }
+            }
+        }.onFailure { failure ->
+            val signature = "${failure.javaClass.name}:${failure.message}"
+            if (lastFailureByDesk.put(desk, signature) != signature)
+                CCAeroworks.LOGGER.warn("Modern native radar selection failed at {}", desk.blockPos, failure)
         }
     }
 

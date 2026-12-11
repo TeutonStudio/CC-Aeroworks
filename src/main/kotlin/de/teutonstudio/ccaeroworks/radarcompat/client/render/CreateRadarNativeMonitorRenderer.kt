@@ -143,8 +143,9 @@ object CreateRadarNativeMonitorRenderer {
                 RadarTrace.periodic("D13_SKIP_RADAR_POS", level, desk.blockPos, 5L) { "fresh snapshot unexpectedly has radarPos=null" }
                 continue
             }
+            val modern = snapshot.nativeMonitorState != null
             val radar = level.getBlockEntity(radarPos)
-            if (radar == null) {
+            if (!modern && radar == null) {
                 RadarTrace.periodic(
                     "D14_SKIP_RADAR_BE",
                     level,
@@ -155,9 +156,9 @@ object CreateRadarNativeMonitorRenderer {
                 }
                 continue
             }
-            if (!native.iradarClass.isInstance(radar)) {
+            if (!modern && !native.iradarClass.isInstance(radar)) {
                 val failure = IllegalStateException(
-                    "Radar block entity at $radarPos is ${radar.javaClass.name}, expected ${native.iradarClass.name}"
+                    "Radar block entity at $radarPos is ${radar?.javaClass?.name}, expected ${native.iradarClass.name}"
                 )
                 RadarTrace.event("D15_SKIP_NOT_IRADAR", level, desk.blockPos) { RadarTrace.throwable(failure) }
                 reportFailure(failure, level, desk.blockPos)
@@ -169,10 +170,10 @@ object CreateRadarNativeMonitorRenderer {
                 desk.blockPos,
                 10L
             ) {
-                "radarPos=$radarPos class=${radar.javaClass.name} state=${level.getBlockState(radarPos)} " +
-                    "range=${safeInvokeByName(radar, "getRange")} running=${safeInvokeByName(radar, "isRunning")} " +
-                    "type=${safeInvokeByName(radar, "getRadarType")} angle=${safeInvokeByName(radar, "getGlobalAngle")} " +
-                    "direction=${safeInvokeByName(radar, "getradarDirection")} relative=${safeInvokeByName(radar, "renderRelativeToMonitor")}"
+                "radarPos=$radarPos class=${radar?.javaClass?.name} state=${level.getBlockState(radarPos)} " +
+                    "range=${radar?.let { safeInvokeByName(it, "getRange") }} running=${radar?.let { safeInvokeByName(it, "isRunning") }} " +
+                    "type=${radar?.let { safeInvokeByName(it, "getRadarType") }} angle=${radar?.let { safeInvokeByName(it, "getGlobalAngle") }} " +
+                    "direction=${radar?.let { safeInvokeByName(it, "getradarDirection") }} relative=${radar?.let { safeInvokeByName(it, "renderRelativeToMonitor") }}"
             }
 
             val socket = sockets.getOrNull(surface.socket)
@@ -230,19 +231,13 @@ object CreateRadarNativeMonitorRenderer {
                     desk.blockPos,
                     5L
                 ) {
-                    "socket=${surface.socket} renderer=${renderer.javaClass.name} radar=${radar.javaClass.name} " +
+                    "socket=${surface.socket} renderer=${renderer.javaClass.name} radar=${radar?.javaClass?.name} " +
                         "virtualMonitor=${virtual.monitor.javaClass.name} partialTicks=$partialTicks pose=${poseStack.last().pose()} " +
                         "normal=${poseStack.last().normal()} monitorDiagnostics=${nativeMonitorDiagnostics(native, virtual.monitor)}"
                 }
 
-                native.renderRadarDisplay.invoke(
-                    renderer,
-                    radar,
-                    virtual.monitor,
-                    poseStack,
-                    buffers,
-                    partialTicks
-                )
+                if (modern) native.renderRadarDisplay.invoke(renderer, virtual.monitor, poseStack, buffers, partialTicks)
+                else native.renderRadarDisplay.invoke(renderer, radar, virtual.monitor, poseStack, buffers, partialTicks)
                 renderedAny = true
                 lastFailureSignature = null
                 RadarTrace.periodic(
@@ -355,7 +350,7 @@ object CreateRadarNativeMonitorRenderer {
             RadarTrace.event("D21_HYDRATE_NO_RADAR", level, desk.blockPos) { "snapshot.radarPos is null" }
             return false
         }
-        val monitorTag = CompoundTag().apply {
+        val monitorTag = snapshot.nativeMonitorState?.copy() ?: CompoundTag().apply {
             putBoolean("HasRadarPos", true)
             put("radarPos", NbtUtils.writeBlockPos(radarPos))
             put("Filter", snapshot.detectionTag.copy())
@@ -398,7 +393,8 @@ object CreateRadarNativeMonitorRenderer {
     }
 
     private fun RadarDisplaySnapshot.nativeContentKey(): Int {
-        var result = radarPos?.hashCode() ?: 0
+        var result = nativeMonitorState?.hashCode() ?: 0
+        result = 31 * result + (radarPos?.hashCode() ?: 0)
         result = 31 * result + detectionTag.hashCode()
         result = 31 * result + (selectedTrackId?.hashCode() ?: 0)
         result = 31 * result + nativeTracks.hashCode()
@@ -491,14 +487,10 @@ object CreateRadarNativeMonitorRenderer {
             ).also {
                 if (!it.trySetAccessible()) throw IllegalAccessException("Cannot access MonitorBlockEntity.read")
             }
-            val render = monitorRendererClass.getDeclaredMethod(
-                "renderRadarDisplay",
-                iradarClass,
-                monitorClass,
-                PoseStack::class.java,
-                MultiBufferSource::class.java,
-                java.lang.Float.TYPE
-            ).also {
+            val modern = de.teutonstudio.ccaeroworks.radarcompat.createradar.ModernRadarBridge.enabled
+            val parameters = if (modern) arrayOf(monitorClass, PoseStack::class.java, MultiBufferSource::class.java, java.lang.Float.TYPE)
+                else arrayOf(iradarClass, monitorClass, PoseStack::class.java, MultiBufferSource::class.java, java.lang.Float.TYPE)
+            val render = monitorRendererClass.getDeclaredMethod("renderRadarDisplay", *parameters).also {
                 if (!it.trySetAccessible()) throw IllegalAccessException("Cannot access MonitorRenderer.renderRadarDisplay")
             }
 

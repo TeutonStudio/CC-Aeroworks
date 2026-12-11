@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.0 — 2026-11-29
+
+- Added a dedicated Create: Radars 5.1.1 cockpit adapter using the public Data Link registry, native multiple-radar monitor packets, native rendering and projected contact selection; retained the separately guarded 0.4.9.4 adapter.
+- Added signed native Create kinetic-speed telemetry with live sampling of a still-bound Display Link for rotor-stop checks.
+- Included the pending upright numeric-display and Flywheel display-color corrections.
+- Added independently drawn desk and stand overlays that yield to resource packs supplying a texture or model for the same variant.
+- Published the typed Lua catalog used by GraphStudio and CCVisual, and tested both export formats on wired and embedded desks.
+- Fixed wired desk attachment reading terminal state from the ComputerCraft worker thread. Added an opt-in exclusive control batch for demos.
+- Pinned the coordinated TeutonLib 1.6.4 and Kotlin for Forge 5.11.0 baseline. Component acceptance does not replace the deferred real Heli flight and automatic-landing acceptance.
+
 ## 1.5.5 — 2026-11-21
 
 - Raised the NeoForge build and runtime minimum to 21.1.251 and pinned the matching local TeutonLib 1.6.0 artifact; the supported TeutonLib range remains `[1.6.0,1.7.0)`.

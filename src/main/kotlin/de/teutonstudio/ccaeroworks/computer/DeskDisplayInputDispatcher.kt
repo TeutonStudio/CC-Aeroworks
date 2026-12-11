@@ -18,8 +18,9 @@ import de.teutonstudio.ccaeroworks.registry.CCModuleTypes
 
 object DeskDisplayInputDispatcher {
     @JvmStatic
-    fun dispatch(desk: ConsoleBlockEntity, touch: DeskDisplayTouch, action: DisplayPointerAction) =
-        dispatch(desk, DeskDisplayInput(action = action.eventName, touch = touch, isEnd = true))
+    @JvmOverloads
+    fun dispatch(desk: ConsoleBlockEntity, touch: DeskDisplayTouch, action: DisplayPointerAction, actor: net.minecraft.server.level.ServerPlayer? = null) =
+        dispatch(desk, DeskDisplayInput(action = action.eventName, touch = touch, isEnd = true, actor = actor))
 
     @JvmStatic
     fun dispatch(desk: ConsoleBlockEntity, input: DeskDisplayInput) {

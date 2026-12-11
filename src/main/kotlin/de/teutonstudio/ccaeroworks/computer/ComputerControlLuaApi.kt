@@ -49,7 +49,7 @@ class ComputerControlLuaApi(
     @LuaFunction(mainThread = true)
     fun overrideBatch(arguments: IArguments): Int {
         val commands = parseCommands(arguments.getTable(0))
-        return ControlOverrideManager.overrideBatch(owner(), commands)
+        return ControlOverrideManager.overrideBatch(owner(), commands, arguments.optBoolean(1).orElse(false))
     }
 
     @LuaFunction(mainThread = true)

@@ -83,7 +83,9 @@ jobs:
         run: python3 tools/verify-wiki.py --require-all-media
 
       - name: Validate API reference catalog
-        run: python3 tools/verify-api-reference.py
+        run: |
+          python3 tools/verify-api-reference.py
+          python3 tools/graphstudio-api.py
 
       - name: Validate native ControlDesk interactions
         run: python3 tools/verify-control-desk-interactions.py

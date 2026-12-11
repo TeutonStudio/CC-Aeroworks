@@ -76,7 +76,13 @@ base {
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.withSourcesJar()
 kotlin.jvmToolchain(21)
+
+// Disposable cockpit compatibility fixtures; never included in the release artifact.
+def cockpitTest = sourceSets.create('cockpitTest')
+cockpitTest.compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+cockpitTest.runtimeClasspath += sourceSets.main.runtimeClasspath
 
 neoForge {
     version = project.neo_version
@@ -125,6 +131,9 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+        }
+        if (providers.gradleProperty('cockpitTests').isPresent()) {
+            cockpit_compat_test { sourceSet(cockpitTest) }
         }
     }
 

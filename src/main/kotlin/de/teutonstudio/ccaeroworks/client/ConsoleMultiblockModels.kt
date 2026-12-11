@@ -18,6 +18,7 @@ import net.minecraft.client.renderer.block.BlockModelShaper
 import net.minecraft.client.renderer.block.model.BakedQuad
 import net.minecraft.client.renderer.block.model.ItemOverrides
 import net.minecraft.client.renderer.block.model.ItemTransforms
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite
 import net.minecraft.client.renderer.texture.TextureAtlas
 import net.minecraft.client.renderer.texture.TextureAtlasSprite
 import net.minecraft.client.resources.model.BakedModel
@@ -82,6 +83,7 @@ object ConsoleMultiblockModels {
     }
 
     fun modifyBakingResult(event: ModelEvent.ModifyBakingResult) {
+        val packs = ConsoleResourcePacks.current
         val baseBlocks = try {
             ComputerConsoleVariant.entries.associateWith {
                 AeroworksTypes.controlDeskBlock(it.aeroworksPath)
@@ -95,34 +97,19 @@ object ConsoleMultiblockModels {
         }
 
         val originalModels = HashMap(event.models)
-        val computerSprite = event.textureGetter.apply(
-            Material(
-                TextureAtlas.LOCATION_BLOCKS,
-                CCAeroworks.id("block/computer_control_desk_multiblock")
-            )
-        )
-        val advancedSprite = event.textureGetter.apply(
-            Material(
-                TextureAtlas.LOCATION_BLOCKS,
-                CCAeroworks.id("block/advanced_computer_control_desk_multiblock")
-            )
-        )
-        val computerStandSprite = event.textureGetter.apply(
-            Material(
-                TextureAtlas.LOCATION_BLOCKS,
-                CCAeroworks.id("block/computer_control_stand_multiblock")
-            )
-        )
-        val advancedStandSprite = event.textureGetter.apply(
-            Material(
-                TextureAtlas.LOCATION_BLOCKS,
-                CCAeroworks.id("block/advanced_computer_control_stand_multiblock")
-            )
-        )
+        val overlays = baseBlocks.keys.associateWith { variant ->
+            if (packs.replacesBase(variant)) {
+                ConsoleOverlays(null, null)
+            } else {
+                ConsoleOverlays(
+                    loadOverlay(event, packs, variant.standGeometry, advanced = false),
+                    loadOverlay(event, packs, variant.standGeometry, advanced = true)
+                )
+            }
+        }
 
         baseBlocks.forEach { (variant, baseBlock) ->
-            val normalOverlay = if (variant.standGeometry) computerStandSprite else computerSprite
-            val advancedOverlay = if (variant.standGeometry) advancedStandSprite else advancedSprite
+            val skins = overlays.getValue(variant)
             val targetBlocks = listOf(
                 baseBlock,
                 CCBlocks.computerConsole(variant, ComputerFamily.NORMAL).get(),
@@ -130,6 +117,8 @@ object ConsoleMultiblockModels {
             )
             targetBlocks.forEach blockLoop@{ block ->
                 val isBaseBlock = block === baseBlock
+                if (!isBaseBlock && packs.replacesBlock(BuiltInRegistries.BLOCK.getKey(block))) return@blockLoop
+
                 block.stateDefinition.possibleStates.forEach stateLoop@{ targetState ->
                     if (!targetState.hasProperty(ConsoleMultiblockSkinState.SKIN)) return@stateLoop
 
@@ -138,37 +127,36 @@ object ConsoleMultiblockModels {
                     val originalModel = originalModels[baseLocation] ?: return@stateLoop
                     val targetLocation = BlockModelShaper.stateToModelLocation(targetState)
 
-                    event.models[targetLocation] = when (
-                        targetState.getValue(ConsoleMultiblockSkinState.SKIN)
-                    ) {
-                        ConsoleMultiblockSkin.DEFAULT -> if (isBaseBlock) originalModel else {
-                            InheritedConsoleModel(originalModel, baseState)
-                        }
-                        ConsoleMultiblockSkin.COMPUTER -> OverlayConsoleModel(originalModel, baseState, normalOverlay)
-                        ConsoleMultiblockSkin.ADVANCED -> OverlayConsoleModel(originalModel, baseState, advancedOverlay)
+                    val sprite = skins.forSkin(targetState.getValue(ConsoleMultiblockSkinState.SKIN))
+                    event.models[targetLocation] = when {
+                        sprite != null -> OverlayConsoleModel(originalModel, baseState, sprite)
+                        isBaseBlock && targetLocation == baseLocation -> originalModel
+                        else -> InheritedConsoleModel(originalModel, baseState)
                     }
                 }
             }
 
-            inheritItemModels(event, originalModels, variant, baseBlock, normalOverlay, advancedOverlay)
+            inheritItemModels(event, originalModels, packs, variant, baseBlock, skins)
         }
-        replaceIntegratedCreateControls(
-            event,
-            originalModels,
-            computerSprite,
-            advancedSprite,
-            computerStandSprite,
-            advancedStandSprite
-        )
+        replaceIntegratedCreateControls(event, originalModels, overlays)
+    }
+
+    private fun loadOverlay(
+        event: ModelEvent.ModifyBakingResult,
+        packs: ConsoleResourcePacks,
+        stand: Boolean,
+        advanced: Boolean
+    ): TextureAtlasSprite? {
+        val id = ConsoleResourcePacks.overlayId(stand, advanced)
+        if (packs.replacesOverlay(id)) return null
+        return event.textureGetter.apply(Material(TextureAtlas.LOCATION_BLOCKS, id))
+            .takeUnless { it.contents().name() == MissingTextureAtlasSprite.getLocation() }
     }
 
     private fun replaceIntegratedCreateControls(
         event: ModelEvent.ModifyBakingResult,
         originalModels: Map<ModelResourceLocation, BakedModel>,
-        computerSprite: TextureAtlasSprite,
-        advancedSprite: TextureAtlasSprite,
-        computerStandSprite: TextureAtlasSprite,
-        advancedStandSprite: TextureAtlasSprite
+        overlays: Map<ComputerConsoleVariant, ConsoleOverlays>
     ) {
         val controls = listOf(
             ConsoleControlKind.TRAIN to ResourceLocation.fromNamespaceAndPath("create", "controls"),
@@ -181,46 +169,42 @@ object ConsoleMultiblockModels {
                 return@forEach
             }
             block.stateDefinition.possibleStates.forEach stateLoop@{ state ->
-            if (!TrainControlConsoleIntegration.isIntegrated(state) || state.getValue(ControlsBlock.VIRTUAL)) return@stateLoop
-            val geometry = state.getValue(TrainControlConsoleIntegration.GEOMETRY)
-            val copycat = state.getValue(TrainControlConsoleIntegration.COPYCAT)
-            val family = when {
-                geometry == TrainControlConsoleGeometry.STAND && copycat -> "copycat_control_stand"
-                geometry == TrainControlConsoleGeometry.STAND -> "control_stand"
-                copycat -> "copycat_control_desk"
-                else -> "control_desk"
-            }
-            val baseBlock = runCatching { AeroworksTypes.controlDeskBlock(family) }.getOrNull() ?: return@stateLoop
-            var baseState = baseBlock.defaultBlockState()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING, state.getValue(BlockStateProperties.HORIZONTAL_FACING))
-                .setValue(ConsoleDeskBlock.OPEN_EAST, state.getValue(ConsoleDeskBlock.OPEN_EAST))
-                .setValue(ConsoleDeskBlock.OPEN_WEST, state.getValue(ConsoleDeskBlock.OPEN_WEST))
-            val ceiling = baseState.properties.filterIsInstance<BooleanProperty>().firstOrNull { it.name == "ceiling" }
-            if (ceiling != null) baseState = baseState.setValue(ceiling, false)
-            val base = originalModels[BlockModelShaper.stateToModelLocation(baseState)] ?: return@stateLoop
-            val skin = state.getValue(ConsoleMultiblockSkinState.SKIN)
-            val overlaySprite = when (skin) {
-                ConsoleMultiblockSkin.DEFAULT -> null
-                ConsoleMultiblockSkin.COMPUTER -> if (geometry == TrainControlConsoleGeometry.STAND) computerStandSprite else computerSprite
-                ConsoleMultiblockSkin.ADVANCED -> if (geometry == TrainControlConsoleGeometry.STAND) advancedStandSprite else advancedSprite
-            }
-            val chassis = if (overlaySprite == null) {
-                InheritedConsoleModel(base, baseState)
-            } else {
-                OverlayConsoleModel(base, baseState, overlaySprite)
-            }
-            val original = originalModels[BlockModelShaper.stateToModelLocation(state)] ?: base
-            val inserts = if (kind == ConsoleControlKind.CONTRAPTION) {
-                CONTRAPTION_CONTROLS_INSERTS.getValue(geometry)
-            } else {
-                TRAIN_CONTROLS_INSERTS
-            }
-            val insert = inserts[state.getValue(BlockStateProperties.HORIZONTAL_FACING)]?.let(event.models::get)
-            event.models[BlockModelShaper.stateToModelLocation(state)] = IntegratedTrainControlsModel(
-                chassis,
-                if (kind == ConsoleControlKind.TRAIN && state.getValue(ControlsBlock.OPEN)) null else insert,
-                original
-            )
+                if (!TrainControlConsoleIntegration.isIntegrated(state) || state.getValue(ControlsBlock.VIRTUAL)) return@stateLoop
+                val geometry = state.getValue(TrainControlConsoleIntegration.GEOMETRY)
+                val copycat = state.getValue(TrainControlConsoleIntegration.COPYCAT)
+                val variant = when {
+                    geometry == TrainControlConsoleGeometry.STAND && copycat -> ComputerConsoleVariant.COPYCAT_STAND
+                    geometry == TrainControlConsoleGeometry.STAND -> ComputerConsoleVariant.STAND
+                    copycat -> ComputerConsoleVariant.COPYCAT_DESK
+                    else -> ComputerConsoleVariant.DESK
+                }
+                val baseBlock = runCatching { AeroworksTypes.controlDeskBlock(variant.aeroworksPath) }.getOrNull() ?: return@stateLoop
+                var baseState = baseBlock.defaultBlockState()
+                    .setValue(BlockStateProperties.HORIZONTAL_FACING, state.getValue(BlockStateProperties.HORIZONTAL_FACING))
+                    .setValue(ConsoleDeskBlock.OPEN_EAST, state.getValue(ConsoleDeskBlock.OPEN_EAST))
+                    .setValue(ConsoleDeskBlock.OPEN_WEST, state.getValue(ConsoleDeskBlock.OPEN_WEST))
+                val ceiling = baseState.properties.filterIsInstance<BooleanProperty>().firstOrNull { it.name == "ceiling" }
+                if (ceiling != null) baseState = baseState.setValue(ceiling, false)
+                val base = originalModels[BlockModelShaper.stateToModelLocation(baseState)] ?: return@stateLoop
+                val overlaySprite = overlays.getValue(variant).forSkin(state.getValue(ConsoleMultiblockSkinState.SKIN))
+                val chassis = if (overlaySprite == null) {
+                    InheritedConsoleModel(base, baseState)
+                } else {
+                    OverlayConsoleModel(base, baseState, overlaySprite)
+                }
+                val target = BlockModelShaper.stateToModelLocation(state)
+                val original = originalModels[target] ?: base
+                val inserts = if (kind == ConsoleControlKind.CONTRAPTION) {
+                    CONTRAPTION_CONTROLS_INSERTS.getValue(geometry)
+                } else {
+                    TRAIN_CONTROLS_INSERTS
+                }
+                val insert = inserts[state.getValue(BlockStateProperties.HORIZONTAL_FACING)]?.let(event.models::get)
+                event.models[target] = IntegratedTrainControlsModel(
+                    chassis,
+                    if (kind == ConsoleControlKind.TRAIN && state.getValue(ControlsBlock.OPEN)) null else insert,
+                    original
+                )
             }
         }
     }
@@ -228,10 +212,10 @@ object ConsoleMultiblockModels {
     private fun inheritItemModels(
         event: ModelEvent.ModifyBakingResult,
         originalModels: Map<ModelResourceLocation, BakedModel>,
+        packs: ConsoleResourcePacks,
         variant: ComputerConsoleVariant,
         baseBlock: Block,
-        computerSprite: TextureAtlasSprite,
-        advancedSprite: TextureAtlasSprite
+        skins: ConsoleOverlays
     ) {
         val normalState = baseBlock.defaultBlockState()
         val normalBlockLocation = BlockModelShaper.stateToModelLocation(normalState)
@@ -242,9 +226,8 @@ object ConsoleMultiblockModels {
             return
         }
 
-        val normalItemLocation = ModelResourceLocation.inventory(
-            BuiltInRegistries.ITEM.getKey(baseBlock.asItem())
-        )
+        val baseItemId = BuiltInRegistries.ITEM.getKey(baseBlock.asItem())
+        val normalItemLocation = ModelResourceLocation.inventory(baseItemId)
         val normalItemModel = originalModels[normalItemLocation] ?: run {
             CCAeroworks.LOGGER.error(
                 "[CC-Aeroworks] Could not locate the Aeroworks control desk item model"
@@ -252,22 +235,22 @@ object ConsoleMultiblockModels {
             return
         }
 
-        event.models[
-            ModelResourceLocation.inventory(CCAeroworks.id(variant.itemPath))
-        ] = ControlDeskItemModel(
-            normalBlockModel,
-            normalState,
-            normalItemModel,
-            computerSprite
-        )
-        event.models[
-            ModelResourceLocation.inventory(CCAeroworks.id("advanced_${variant.itemPath}"))
-        ] = ControlDeskItemModel(
-            normalBlockModel,
-            normalState,
-            normalItemModel,
-            advancedSprite
-        )
+        fun inherit(targetId: ResourceLocation, sprite: TextureAtlasSprite?) {
+            if (packs.replacesItem(targetId)) return
+            val target = ModelResourceLocation.inventory(targetId)
+            if (packs.replacesBlock(targetId)) {
+                val targetBlock = BuiltInRegistries.BLOCK.get(targetId)
+                val targetState = copyConsoleShape(normalState, targetBlock.defaultBlockState())
+                val packModel = originalModels[BlockModelShaper.stateToModelLocation(targetState)] ?: return
+                event.models[target] = ControlDeskItemModel(packModel, targetState, normalItemModel, null)
+                return
+            }
+            event.models[target] = if (packs.replacesItem(baseItemId)) normalItemModel else {
+                ControlDeskItemModel(normalBlockModel, normalState, normalItemModel, sprite)
+            }
+        }
+        inherit(CCAeroworks.id(variant.itemPath), skins.normal)
+        inherit(CCAeroworks.id("advanced_${variant.itemPath}"), skins.advanced)
     }
 
     private fun copyConsoleShape(source: BlockState, initialTarget: BlockState): BlockState {
@@ -309,6 +292,14 @@ object ConsoleMultiblockModels {
             .firstOrNull { it.name == name }
             ?: return target
         return target.setValue(targetProperty, source.getValue(sourceProperty))
+    }
+}
+
+private data class ConsoleOverlays(val normal: TextureAtlasSprite?, val advanced: TextureAtlasSprite?) {
+    fun forSkin(skin: ConsoleMultiblockSkin): TextureAtlasSprite? = when (skin) {
+        ConsoleMultiblockSkin.DEFAULT -> null
+        ConsoleMultiblockSkin.COMPUTER -> normal
+        ConsoleMultiblockSkin.ADVANCED -> advanced
     }
 }
 
@@ -455,13 +446,16 @@ private class ControlDeskItemModel(
     private val geometry: BakedModel,
     private val sourceState: BlockState,
     private val presentation: BakedModel,
-    private val overlaySprite: TextureAtlasSprite
+    private val overlaySprite: TextureAtlasSprite?
 ) : BakedModelWrapper<BakedModel>(geometry) {
     private val basePass = ControlDeskItemBasePass(geometry, sourceState)
-    private val overlayPass = ControlDeskItemOverlayPass(geometry, sourceState, overlaySprite)
+    private val passes = listOfNotNull(
+        basePass,
+        overlaySprite?.let { ControlDeskItemOverlayPass(geometry, sourceState, it) }
+    )
 
     override fun getRenderPasses(itemStack: ItemStack, fabulous: Boolean): List<BakedModel> =
-        listOf(basePass, overlayPass)
+        passes
 
     override fun applyTransform(
         transformType: ItemDisplayContext,

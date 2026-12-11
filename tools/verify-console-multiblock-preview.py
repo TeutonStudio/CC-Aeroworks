@@ -21,12 +21,14 @@ accessor = read("src/main/kotlin/de/teutonstudio/ccaeroworks/mixin/client/Consol
 mixins = read("src/main/resources/cc_aeroworks.mixins.json")
 workflow = read(".github/workflows/verify.yml")
 models = read("src/main/kotlin/de/teutonstudio/ccaeroworks/client/ConsoleMultiblockModels.kt")
+packs = read("src/main/kotlin/de/teutonstudio/ccaeroworks/client/ConsoleResourcePacks.kt")
 variants = read("src/main/kotlin/de/teutonstudio/ccaeroworks/computer/ComputerControlDeskBlock.kt")
 
 
 def png_size(path: str) -> tuple[int, int]:
     data = (ROOT / path).read_bytes()
     require(data[:8] == b"\x89PNG\r\n\x1a\n", f"{path} must be a PNG")
+    require(data[24:26] == b"\x08\x06", f"{path} must be an 8-bit RGBA texture")
     return struct.unpack(">II", data[16:24])
 
 
@@ -36,9 +38,9 @@ require(
     "stand geometry family classification missing",
 )
 require(
-    "computer_control_stand_multiblock" in models and
-    "advanced_computer_control_stand_multiblock" in models and
-    "if (variant.standGeometry)" in models,
+    'if (stand) "stand" else "desk"' in packs and
+    'if (advanced) "advanced_" else ""' in packs and
+    "loadOverlay(event, packs, variant.standGeometry" in models,
     "block, item and preview models must select overlays by geometry family",
 )
 for texture, expected_size in {

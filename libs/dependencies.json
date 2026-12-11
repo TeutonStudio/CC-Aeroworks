@@ -186,14 +186,14 @@
     {
       "name": "TeutonLib",
       "modId": "teutonlib",
-      "version": "1.6.0",
+      "version": "1.6.4",
       "required": true,
-      "filenamePattern": "(?i)^teutonlib-1\\.6\\.0\\.jar$",
+      "filenamePattern": "(?i)^teutonlib-1\\.6\\.4\\.jar$",
       "filenameExamples": [
-        "teutonlib-1.6.0.jar"
+        "teutonlib-1.6.4.jar"
       ],
-      "sha256": "bbd46f76d579cd6f17f2c575fa503b8697fadb43c3064d04338d0ded5bcddc16",
-      "source": "Local TeutonLib 1.6.0 build artifact verified with NeoForge 21.1.251",
+      "sha256": "6b7162d9bcc85bfd80304612086f6302f93a4d1f0c0fd80ec487142fa353f6ee",
+      "source": "Local TeutonLib 1.6.4 releaseBundle verified with NeoForge 21.1.251",
       "notes": "Required on client and server. This artifact requires NeoForge 21.1.251 or newer and provides the shared workspace, world geometry and bounded network session APIs."
     }
   ]

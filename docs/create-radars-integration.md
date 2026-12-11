@@ -1,6 +1,10 @@
 # Create: Radars integration
 
-Die Integration ist optional und wird nur aktiv, wenn Create: Radars mit der Mod-ID `create_radar` geladen ist. Unterstützt und im Entwicklungsmanifest fest eingetragen ist Create: Radars `0.4.9.4-1.21.1` für Minecraft 1.21.1.
+Die optionale Integration unterstützt Create: Radars **5.1.1-1.21.1** über einen eigenen Adapter für die öffentliche Data-Link-Registry und den nativen Monitorzustand. Der Legacy-Adapter für **0.4.9.4-1.21.1** bleibt getrennt erhalten. Minecraft 1.21.1, Java 21 und NeoForge 21.1.251 sind die gemeinsame Releasebasis; TeutonLib 1.6.4 ist erforderlich.
+
+Das Mixin-Plugin prüft die Klassenbytes und Methodendeskriptoren, ohne optionale Klassen zu laden. Unbekannte Verträge, darunter die nicht portierte 5.0.3-Schnittstelle, bleiben deaktiviert. Die normalen Pultfunktionen bleiben verfügbar. Für 5.1.1 wird ausschließlich der Console-Snapshot-Mixin aktiviert; der alte private Data-Link-Klassifikationshook und die Legacy-Bearing-Hooks werden nicht angewendet.
+
+Welt- und Netzwerkmigrationen von Create: Radars bleiben dessen Verantwortung. Die Abnahme verwendet ausschließlich neue isolierte Testwelten und verändert keine produktive Welt.
 
 Ohne Create: Radars bleiben CC-Aeroworks und alle normalen Pultfunktionen startfähig. Die Radar-Pseudo-Skriptquelle wird dann nicht in der Display-Steuerung angeboten. Der optionale Data-Link-Mixin ist `@Pseudo`, verwendet ein Klassennamenziel und enthält keine Create:-Radars-Typen in seiner Handler-Signatur. Auch der clientseitige Renderer-Bridge enthält Create:-Radars-Klassen ausschließlich als zur Laufzeit aufgelöste Klassennamen.
 
@@ -43,6 +47,10 @@ Ein direkt am Display-Pult registrierter nativer Monitorendpoint hat Vorrang. Is
 
 ## Minimale Erweiterungsstelle
 
+In 5.1.1 registriert CC-Aeroworks einen `RadarDataLinkProvider` bei `RadarDataLinkRegistry`. Er liefert nur für ein geladenes Pult mit erweitertem Display einen `RadarDataLinkEndpoint(..., MONITOR)`. Das native Item erledigt Reichweitenprüfung, Linkplatzierung, Netzwerkzuordnung und Abbau. Es gibt keine zweite Linkdatenbank. `RadarNetworkApi.getContacts` und die native Monitorprojektion bleiben für Kontakte und Touch maßgeblich.
+
+### Legacy 0.4.9.4
+
 CC-Aeroworks ersetzt `DataLinkBlockItem.useOn(...)` nicht. Sponge Mixin 0.8.7 besitzt keinen gültigen `@At("INSTANCEOF")`-Injection-Point. Deshalb verändert der optionale Mixin mit MixinExtras 0.5.0 ausschließlich das Ergebnis der ersten `instanceof`-Expression in der privaten Hilfsmethode `getFilterTarget(BlockEntity, BlockState)`:
 
 - die erste `instanceof`-Expression ist im gepinnten Runtime-JAR die native `MonitorBlockEntity`-Prüfung,
@@ -68,13 +76,15 @@ Die zugehörige Gruppe enthält `deskPos` in `monitorEndpoints`. Aus dieser Grup
 - `detectionTag`,
 - `selectedTargetId`.
 
-Der Radar wird ausschließlich an `radarPos` aufgelöst. Beim computergerouteten Pfad liefert stattdessen der eindeutige, vom aktiven Pultnetz sichtbare Filterer den Gruppenschlüssel. Der resultierende Snapshot bleibt flüchtig; CC-Aeroworks führt weiterhin keine parallele Netzwerkdatenbank.
+Im Legacy-Adapter wird der Radar an `radarPos` aufgelöst. In 5.1.1 bleiben alle `radarEndpoints` erhalten; der native Monitor erzeugt für jeden Endpoint seinen `MonitorRadarSnapshot`, einschließlich Profil, Winkel, Quelle und Sable-Bezug. Beim computergerouteten Pfad liefert stattdessen der eindeutige, vom aktiven Pultnetz sichtbare Filterer den Gruppenschlüssel. Der resultierende Snapshot bleibt flüchtig; CC-Aeroworks führt weiterhin keine parallele Netzwerkdatenbank.
 
 ## Monitoridentische Aktualisierung
 
 Wie `MonitorBlockEntity` aktualisiert jedes radar-fähige Display-Pult serverseitig im nativen Fünf-Tick-Zyklus bei `gameTime % 5 == 0` seinen Zustand. Es übernimmt Linkstatus, Radarposition, Reichweite und Betriebszustand aus dem nativen Netzwerk beziehungsweise `IRadar`.
 
-Der Detection-Filter wird mit `DetectionConfig.fromTag(group.detectionTag)` erzeugt. Jeder Track aus `IRadar.getTracks()` wird mit dem nativen `DetectionConfig.test(RadarTrack)` gefiltert. Höchstens 256 akzeptierte Tracks werden anschließend **nicht** in einen CC-Aeroworks-Tracktyp umgewandelt. Stattdessen delegiert CC-Aeroworks an `RadarTrackUtil.serializeNBTList(...)` und transportiert genau diesen nativen CompoundTag zum Client.
+In 5.1.1 erstellt der Adapter einen transienten nativen Monitor und übernimmt dessen vollständiges Update-NBT: `Radars`, `tracks`, Filter, Zielauswahl, Projektion und weitere Monitorfelder. Die Kontakte stammen aus `RadarNetworkApi.getContacts`, die Konvertierung erfolgt durch `RadarContactTrackAdapter.toTrack`. Clientseitig werden das native `read` und die neue Vier-Argument-Variante von `MonitorRenderer.renderRadarDisplay` verwendet. Der Monitor wird niemals in die Welt eingesetzt.
+
+Im Legacy-Adapter wird der Detection-Filter mit `DetectionConfig.fromTag(group.detectionTag)` erzeugt. Jeder Track aus `IRadar.getTracks()` wird mit dem nativen `DetectionConfig.test(RadarTrack)` gefiltert. Höchstens 256 akzeptierte Tracks werden anschließend **nicht** in einen CC-Aeroworks-Tracktyp umgewandelt. Stattdessen delegiert CC-Aeroworks an `RadarTrackUtil.serializeNBTList(...)` und transportiert genau diesen nativen CompoundTag zum Client.
 
 Dadurch bleiben unter anderem `scannedTime`, native TrackCategory, Entity-/Sable-Metadaten, Größeninformationen und die native Spritezuordnung vollständig Eigentum von Create: Radars. CC-Aeroworks definiert keine `RadarDisplayTrack`- oder `RadarDisplayTrackSprite`-Parallelstruktur mehr.
 

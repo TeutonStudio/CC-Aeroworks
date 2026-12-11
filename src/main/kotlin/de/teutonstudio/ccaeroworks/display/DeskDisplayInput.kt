@@ -41,7 +41,9 @@ data class DeskDisplayInput(
     val directionV: Double? = null,
     val speed: Double? = null,
     val samples: List<DeskDisplayStrokeSample> = emptyList(),
-    val isEnd: Boolean = false
+    val isEnd: Boolean = false,
+    /** Server-authenticated actor; never serialized into Lua events or client packets. */
+    val actor: net.minecraft.server.level.ServerPlayer? = null
 ) {
     val isDraw: Boolean
         get() = action == "draw"

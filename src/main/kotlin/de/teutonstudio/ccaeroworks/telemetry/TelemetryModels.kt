@@ -12,6 +12,12 @@ internal sealed interface TelemetryPayload {
     fun toLua(): Map<String, Any>
 }
 
+internal data class KineticSpeedTelemetryPayload(val rpm: Double) : TelemetryPayload {
+    init { require(rpm.isFinite()) { "RPM must be finite" } }
+    override val kind = "kinetic_speed"
+    override fun toLua(): Map<String, Any> = linkedMapOf("rpm" to rpm)
+}
+
 internal data class FillLevelTelemetryPayload(
     val contentType: String,
     val current: Long,

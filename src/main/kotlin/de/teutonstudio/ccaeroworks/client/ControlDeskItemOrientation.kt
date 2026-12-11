@@ -19,7 +19,9 @@ object ControlDeskItemOrientation {
     }
 
     fun modifyBakingResult(event: ModelEvent.ModifyBakingResult) {
+        val packs = ConsoleResourcePacks.current
         COMPUTER_ITEM_MODELS.forEach { location ->
+            if (packs.replacesItem(location.id)) return@forEach
             val model = event.models[location] ?: return@forEach
             event.models[location] = VerticallyRotatedItemModel(model)
         }

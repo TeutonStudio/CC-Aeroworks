@@ -8,6 +8,7 @@ import de.teutonstudio.ccaeroworks.client.display.DeskDisplayRenderer
 import de.teutonstudio.ccaeroworks.client.display.DeskPixelOverlayRenderer
 import de.teutonstudio.ccaeroworks.client.display.DisplayRenderExtensions
 import de.teutonstudio.ccaeroworks.compat.aeroworks.AeroworksDeskAccess
+import de.teutonstudio.ccaeroworks.display.DisplayColorSettings
 import dev.engine_room.flywheel.api.instance.Instance
 import dev.engine_room.flywheel.api.visual.DynamicVisual
 import dev.engine_room.flywheel.api.visualization.VisualizationContext
@@ -84,6 +85,8 @@ abstract class ConsoleVisualMixin(
         val nextKey = buildString {
             displays.forEach {
                 append(it.socket).append(':')
+                    .append(it.variant.modulePath).append(':')
+                    .append(it.color).append(':')
                     .append(if (it.pixels == null) it.text else "<pixels>")
                     .append(';')
             }
@@ -97,12 +100,13 @@ abstract class ConsoleVisualMixin(
             if (display.pixels != null) return@forEach
             val text = display.text.padEnd(display.type.width, ' ')
             repeat(display.type.width) { index ->
-                DeskDisplayModels.segments(text[index]).forEach { segment ->
+                DeskDisplayModels.segments(text[index], display.variant.tier.colorCapable).forEach { segment ->
                     addElement(
                         socket = display.socket,
                         model = segment.model,
                         x = DeskDisplayRenderer.digitOffset(display.type.width, index) + segment.x,
-                        z = segment.z
+                        z = segment.z,
+                        color = if (display.variant.tier.colorCapable) DisplayColorSettings.argb(display.color) else -1
                     )
                 }
             }
@@ -114,11 +118,13 @@ abstract class ConsoleVisualMixin(
         socket: Int,
         model: PartialModel,
         x: Double,
-        z: Double
+        z: Double,
+        color: Int
     ) {
         val instance = instancerProvider()
             .instancer(InstanceTypes.TRANSFORMED, Models.partial(model))
             .createInstance()
+        instance.colorArgb(color)
         displayElements += CCAeroworksDisplayElement(socket, x, z, instance)
         relight(instance)
     }

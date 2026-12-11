@@ -223,6 +223,11 @@ object CreateRadarCompat {
                     "endpoints=${monitorEndpoints.take(64)}"
             }
 
+            if (ModernRadarBridge.enabled) {
+                return tracedResult(level, desk, ModernRadarBridge.snapshot(level, desk, filtererPos, group, route.nativeMonitorEndpoint),
+                    filtererPos, null, "native 5.1.1 monitor state synchronized")
+            }
+
             val detectionTag = (readField(group, "detectionTag") as? CompoundTag)?.copy()
                 ?: throw IllegalStateException("NetworkData.Group.detectionTag is unavailable")
             val selectedTargetId = readField(group, "selectedTargetId") as? String
