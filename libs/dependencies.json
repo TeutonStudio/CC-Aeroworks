@@ -8,9 +8,38 @@
       "version": "6.0.10",
       "required": true,
       "filenamePattern": "(?i)^create[^/]*6\\.0\\.10[^/]*\\.jar$",
+      "filenameExamples": ["create-1.21.1-6.0.10-281.jar"],
       "sha256": null,
+      "ciSha256": "2fe00cb77d68019f2af55494dc41601cd7f6735aab8a22ee0b0ebd04c808bc9a",
+      "downloadUrl": "https://maven.createmod.net/com/simibubi/create/create-1.21.1/6.0.10-281/create-1.21.1-6.0.10-281.jar",
       "source": "Official Create distribution page",
       "notes": "Compile and runtime dependency for Minecraft 1.21.1. Do not use source or development JARs."
+    },
+    {
+      "name": "Ponder",
+      "modId": "ponder",
+      "version": "1.0.82+mc1.21.1",
+      "required": false,
+      "ciRequired": true,
+      "filenamePattern": "(?i)^ponder-neoforge-1\\.0\\.82\\+mc1\\.21\\.1\\.jar$",
+      "filenameExamples": ["ponder-neoforge-1.0.82+mc1.21.1.jar"],
+      "sha256": "0cf4611ad853042b689ac386184c5bbe02950efcffddb49e5f604e82baddb0dc",
+      "downloadUrl": "https://maven.createmod.net/net/createmod/ponder/ponder-neoforge/1.0.82%2Bmc1.21.1/ponder-neoforge-1.0.82%2Bmc1.21.1.jar",
+      "source": "Official Create Maven",
+      "notes": "Create embeds Ponder at runtime. The Kotlin test compiler also requires the Catnip placement API on its standalone classpath."
+    },
+    {
+      "name": "Flywheel",
+      "modId": "flywheel",
+      "version": "1.0.6",
+      "required": false,
+      "ciRequired": true,
+      "filenamePattern": "(?i)^flywheel-neoforge-1\\.21\\.1-1\\.0\\.6\\.jar$",
+      "filenameExamples": ["flywheel-neoforge-1.21.1-1.0.6.jar"],
+      "sha256": "31dda15c205eb596d3b3449ef03f6af7363a6cd35b3da4bfe916b304f9e5337e",
+      "downloadUrl": "https://maven.createmod.net/dev/engine-room/flywheel/flywheel-neoforge-1.21.1/1.0.6/flywheel-neoforge-1.21.1-1.0.6.jar",
+      "source": "Official Create Maven",
+      "notes": "Matches the Flywheel API and runtime bundled by the supported Create build."
     },
     {
       "name": "Create: Aeronautics",
@@ -64,6 +93,7 @@
         "sable-neoforge-1.21.1-2.0.6.jar"
       ],
       "sha256": "9c199157843bf953a47dff625fc5bb41c01a90538d35ad18e6996bbcb8a617c2",
+      "downloadUrl": "https://cdn.modrinth.com/data/T9PomCSv/versions/fg9dTRz9/sable-neoforge-1.21.1-2.0.6.jar",
       "source": "Official Sable distribution page",
       "notes": "Required runtime dependency of Create: Aeronautics. TeutonLib 1.6.0 requires Sable 2.0.6 or newer."
     },
@@ -72,6 +102,7 @@
       "modId": "drivebywire",
       "version": "0.3.0",
       "required": false,
+      "ciRequired": true,
       "filenamePattern": "(?i)^(drive[-_ ]?by[-_ ]?wire|drivebywire)[^/]*0\\.3\\.0[^/]*\\.jar$",
       "filenameExamples": [
         "drivebywire-0.3.0.jar"
@@ -86,6 +117,7 @@
       "modId": "ccterminals",
       "version": "0.1.1",
       "required": false,
+      "ciRequired": true,
       "filenamePattern": "(?i)^ccterminals[^/]*1\\.21\\.1[^/]*0\\.1\\.1[^/]*\\.jar$",
       "filenameExamples": [
         "ccterminals-1.21.1-forge-0.1.1.jar"
@@ -192,8 +224,9 @@
       "filenameExamples": [
         "teutonlib-1.6.4.jar"
       ],
-      "sha256": "6b7162d9bcc85bfd80304612086f6302f93a4d1f0c0fd80ec487142fa353f6ee",
-      "source": "Local TeutonLib 1.6.4 releaseBundle verified with NeoForge 21.1.251",
+      "sha256": "396871b6b0213b094d95cb1594cc0329daa1d35c366cf64696d8f13df8606c09",
+      "downloadUrl": "https://github.com/TeutonStudio/TeutonLib/releases/download/v1.6.4/teutonlib-1.6.4.jar",
+      "source": "Official TeutonLib GitHub release",
       "notes": "Required on client and server. This artifact requires NeoForge 21.1.251 or newer and provides the shared workspace, world geometry and bounded network session APIs."
     }
   ]

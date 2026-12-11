@@ -36,4 +36,4 @@ CC-Aeroworks verbindet die Steuerungspulte von **Create: Aeroworks** mit **CC:Tw
 
 [Downloads](https://github.com/TeutonStudio/CC-Aeroworks/releases) · [Modrinth](https://modrinth.com/mod/cc-aeroworks) · [Beispielprogramme](https://github.com/TeutonStudio/CC-Aeroworks/tree/master/examples/cc) · [Fehler melden](https://github.com/TeutonStudio/CC-Aeroworks/issues)
 
-Die [[Installation]] nennt die Anforderungen für Release **1.5.5** und den Quellstand **1.6.0**. Die GraphStudio-Pult-Demos und der gemeinsame Lua-Katalog gehören zu **1.6.0**. Vorhandene Rezeptgrafiken dokumentieren den Aufbau von 1.5.3.
+Die [[Installation]] nennt die Anforderungen und Downloads für **CC-Aeroworks 1.6.0**. Die [[GraphStudio-Pult-Demos|GraphStudio-und-CCVisual]] verwenden den gemeinsamen Lua-Katalog dieser Version. Die Rezeptgrafiken dokumentieren den Aufbau von 1.5.3.

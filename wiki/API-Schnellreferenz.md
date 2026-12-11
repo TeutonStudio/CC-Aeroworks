@@ -7,7 +7,7 @@
 
 Diese Seite erklärt die Programmierung. Die vier Hardwarevarianten und ihre Rezeptgrafiken stehen unter [[Die vier Displays|Programmierbare-Displays]].
 
-Der Quellstand **1.6.0** liefert einen maschinenlesbaren Lua-Katalog für die Knotenpaletten von GraphStudio und CCVisual. [Visuelle Pultprogramme und Spielabnahme](https://github.com/TeutonStudio/CC-Aeroworks/wiki/GraphStudio-und-CCVisual)
+**CC-Aeroworks 1.6.0** liefert einen maschinenlesbaren Lua-Katalog für die Knotenpaletten von GraphStudio und CCVisual. [Visuelle Pultprogramme und Spielabnahme](https://github.com/TeutonStudio/CC-Aeroworks/wiki/GraphStudio-und-CCVisual)
 
 ## Zugriffswege
 

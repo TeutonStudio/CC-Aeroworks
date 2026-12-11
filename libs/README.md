@@ -55,7 +55,7 @@ Die maschinenlesbaren Dateimuster und bekannte offizielle Beispieldateinamen ste
 
 ## Prüfsummen
 
-`dependencies.json` unterstützt pro Artefakt eine feste SHA-256-Prüfsumme. TeutonLib 1.6.4 ist auf die SHA-256 des mit NeoForge 21.1.251 geprüften lokalen Build-Artefakts festgelegt. Das ältere 1.6.0-Artefakt für NeoForge 21.1.234 hat eine andere Prüfsumme und wird als Build-Basis nicht mehr verwendet. Andere Felder bleiben `null`, weil verschiedene offizielle Distributionsplattformen identische Modversionen mit unterschiedlich benannten oder neu signierten Dateien ausliefern können. Sobald die vom Team verwendeten Zielartefakte festgelegt sind, werden deren SHA-256-Werte eingetragen und damit verbindlich.
+`dependencies.json` unterstützt pro Artefakt eine feste SHA-256-Prüfsumme. TeutonLib 1.6.4 ist auf die SHA-256 der mit NeoForge 21.1.251 geprüften JAR festgelegt. Wo mehrere offizielle Artefakte lokal zulässig sind, kann die lokale Prüfsumme `null` bleiben und der CI-Build sein konkretes Artefakt über `ciSha256` festlegen.
 
 ```bash
 sha256sum libs/*.jar
@@ -63,6 +63,15 @@ sha256sum libs/*.jar
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\libs\*.jar
+```
+
+## Geschützter GitHub-Vollbuild
+
+Der Vollbuild läuft bei Pushes auf `release/**`, für Pull Requests aus Release-Zweigen desselben Repositorys und bei einem manuellen Start mit `full_build=true`. Der Runner lädt die Pflichtabhängigkeiten und die für die Spieltests nötigen optionalen Artefakte direkt von ihren offiziellen Quellen. Er prüft jede Datei anhand ihrer SHA-256 und speichert sie im temporären Arbeitsverzeichnis. Die Veröffentlichungsprüfung archiviert die CC-Aeroworks-JARs und Testprotokolle.
+
+```bash
+python3 tools/fetch-ci-dependencies.py --check
+python3 tools/fetch-ci-dependencies.py --output-dir "$(mktemp -d)/mods"
 ```
 
 ## CC:Tweaked-Kompatibilitätstest

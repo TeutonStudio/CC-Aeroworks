@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.6.0 — Unreleased
+## 1.6.0 — 2026-12-11
 
 - Added a dedicated Create: Radars 5.1.1 cockpit adapter using the public Data Link registry, native multiple-radar monitor packets, native rendering and projected contact selection; retained the separately guarded 0.4.9.4 adapter.
 - Added signed native Create kinetic-speed telemetry with live sampling of a still-bound Display Link for rotor-stop checks.

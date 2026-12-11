@@ -5,7 +5,7 @@
 ![In-game Ponder demonstration of output on a mounted display.](https://raw.githubusercontent.com/wiki/TeutonStudio/CC-Aeroworks/assets/screenshots/wiki-display_programming.png)
 
 
-This page covers the Lua API in the **CC-Aeroworks 1.6.0 source tree**. See the [[four displays and their recipe images|Displays-en]] for hardware and [[GraphStudio and CCVisual|GraphStudio-und-CCVisual#english]] for visual programming and exports.
+This page covers the Lua API in **CC-Aeroworks 1.6.0**. See the [[four displays and their recipe images|Displays-en]] for hardware and [[GraphStudio and CCVisual|GraphStudio-und-CCVisual#english]] for visual programming and exports.
 
 ## Choose the access method
 
